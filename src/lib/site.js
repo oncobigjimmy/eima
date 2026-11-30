@@ -10,9 +10,9 @@ export const site = Object.freeze({
   phoneHref: 'tel:+34604529731',
   whatsappNumber: '34604529731',
   socials: Object.freeze({
-    instagram: 'https://www.instagram.com/eima.fisioterapia',
-    facebook: 'https://www.facebook.com/share/1EeWREQSQi/?mibextid=wwXIfr',
-    youtube: 'https://www.youtube.com/@EimaFisioterapia'
+    instagram: 'https://www.instagram.com/eima.salut/',
+    facebook: 'https://www.facebook.com/profile.php?id=61575355410397',
+    youtube: 'https://www.youtube.com/@EimaSalut/shorts'
   }),
   logoLight: '/eima-salut-light.png',
   logoDark: '/eima-salut-blue.png',

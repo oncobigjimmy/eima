@@ -57,7 +57,7 @@ Ultimately, it is not just about surviving the diagnosis. It is about reaching t
 
   <a
     class="source-card"
-    href="https://seom.org/images/Las_Cifras_del_Cancer_en_Espanya_2026.pdf"
+    href="https://www.seom.org/images/Las_Cifras_del_Cancer_en_Espanya_2026.pdf"
     target="_blank"
     rel="noopener noreferrer"
   >

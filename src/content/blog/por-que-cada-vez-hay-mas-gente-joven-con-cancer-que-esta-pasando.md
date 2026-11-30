@@ -59,7 +59,7 @@ En definitiva, no se trata solo de sobrevivir al diagnóstico. Se trata de llega
 
   <a
     class="source-card"
-    href="https://seom.org/images/Las_Cifras_del_Cancer_en_Espanya_2026.pdf"
+    href="https://www.seom.org/images/Las_Cifras_del_Cancer_en_Espanya_2026.pdf"
     target="_blank"
     rel="noopener noreferrer"
    aria-label="Las cifras del cáncer en España 2026 (se abre en una pestaña nueva)">
