@@ -1003,17 +1003,22 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     "chapter": "acompanamos",
     "initial": "A.",
     "quote": {
-      "es": "…gracias a tus esfuerzos y a darme caña, aún cuando no me apetecía…",
-      "ca": "…gràcies als teus esforços i a donar-me canya, encara que no en tengués ganes…",
-      "en": "…thanks for all your effort and for pushing me, even when I didn’t feel like it…"
+      "es": "…esta operación está yendo mucho mejor que lo que hubiera ido sin tu ayuda.",
+      "ca": "…aquesta operació està anant molt millor del que hauria anat sense la teva ajuda.",
+      "en": "…this operation is going much better than it would have without your help."
     },
     "highlight": {
-      "es": "darme caña",
-      "ca": "donar-me canya",
-      "en": "pushing me"
+      "es": "mucho mejor",
+      "ca": "molt millor",
+      "en": "much better"
     },
     "featured": true,
-    "markers": [],
+    "markers": [
+      { "x": 9, "y": 34, "width": 82, "height": 8 },
+      { "x": 9, "y": 49, "width": 84, "height": 8 },
+      { "x": 9, "y": 64, "width": 16, "height": 8 }
+    ],
+    "lightMarkers": true,
     "width": 942,
     "height": 451,
     "alt": "Mensaje de agradecimiento de A. por el apoyo y los ánimos recibidos.",

@@ -111,9 +111,41 @@
     'progress-2': .52, 'progress-3': .55,
     'difficult-day-1': .56, 'difficult-day-4': .52, 'difficult-day-5': .60, 'difficult-day-3': .67, 'difficult-day-2': .66
   };
+  // These cards already show the relevant question and answer in the desktop carousel.
+  const keepDesktopFraming = new Set([
+    'progreso-fuerza-confianza', 'progress-2', 'progress-11', 'progress-3',
+    'progress-return-pilates', 'progress-9', 'difficult-day-4', 'difficult-day-5',
+    'acompanamiento-whatsapp', 'acompanamiento-animos', 'eima-adaptation-7'
+  ]);
+
+  // Keep the full text width and include the relevant question where it fits.
+  const responsePreviewBands: Record<string, [number, number]> = {
+    'progress-12': [.02, .45],
+    'difficult-day-1': [.58, .98],
+    'difficult-day-weak-fog': [.04, .96],
+    'difficult-day-2': [.67, .97],
+    'eima-adaptation-1': [.48, .97],
+    'eima-adaptation-9': [.46, .98],
+    'eima-adaptation-11': [.44, .99]
+  };
+
+  function responsePreview(item: WrittenTestimonial) {
+    const band = responsePreviewBands[item.id];
+    if (!band) return null;
+    const top = item.height * band[0];
+    return { top, height: item.height * band[1] - top };
+  }
+
   function previewBox(item: WrittenTestimonial) {
     const top = Math.round(item.height * (previewTop[item.id] ?? 0));
     const bottom = item.id === 'progress-12' ? Math.round(item.height * .49) : item.id === 'progreso-fuerza-confianza' ? Math.round(item.height * .44) : item.height;
+    if (!keepDesktopFraming.has(item.id) && item.markers.length) {
+      const start = Math.min(...item.markers.map(line => line.y));
+      const end = Math.max(...item.markers.map(line => line.y + line.height));
+      const focus = item.height * (start + end) / 200;
+      const windowHeight = Math.min(item.height, focus * 2, (item.height - focus) * 2);
+      if (windowHeight > 0) return `0 ${focus - windowHeight / 2} ${item.width} ${windowHeight}`;
+    }
     return `0 ${top} ${item.width} ${bottom - top}`;
   }
   const spanishQuoteLines: Record<string, string> = {
@@ -200,7 +232,22 @@
             <blockquote class="key-phrase"><button class="quote-open" type="button" tabindex={index === current ? 0 : -1} aria-label={`${copy.expand}: ${phrase(slide.item)}`} aria-haspopup="dialog" on:click={() => { enlarged = slide.item; }}>“{parts[0]}<span class:marked={index === current && markerActive && sectionVisible}>{parts[1]}</span>{parts[2]}”</button></blockquote>
             {#if slide.item.initial}<span class="patient-initial">{slide.item.initial}</span>{/if}
             <div class="capture-group" class:hint-running={index === current && markerActive && sectionVisible}><button class="capture-action" type="button" tabindex={index === current ? 0 : -1} aria-label={copy.expand} aria-haspopup="dialog" on:click={() => { enlarged = slide.item; }}>
-              <span class="capture-window">{#if magnitude <= 2.2}<svg class="capture-preview" viewBox={previewBox(slide.item)} role="img" aria-label={slide.item.alt} preserveAspectRatio="xMidYMid slice"><image href={slide.item.image} style:filter={slide.item.cleanBackground ? 'contrast(1.15)' : undefined} width={slide.item.width} height={slide.item.height} /></svg>{/if}</span>
+              <span class="capture-window">
+                {#if magnitude <= 2.2}
+                  {@const band = responsePreview(slide.item)}
+                  {#if band}
+                    <svg class="capture-preview" viewBox={`0 0 ${slide.item.width} ${band.height}`} role="img" aria-label={slide.item.alt}>
+                      <svg width={slide.item.width} height={band.height} overflow="hidden">
+                        <image href={slide.item.image} y={-band.top} width={slide.item.width} height={slide.item.height} style:filter={slide.item.cleanBackground ? 'contrast(1.15)' : undefined} />
+                      </svg>
+                    </svg>
+                  {:else}
+                    <svg class="capture-preview" viewBox={previewBox(slide.item)} role="img" aria-label={slide.item.alt} preserveAspectRatio="xMidYMid slice">
+                      <image href={slide.item.image} style:filter={slide.item.cleanBackground ? 'contrast(1.15)' : undefined} width={slide.item.width} height={slide.item.height} />
+                    </svg>
+                  {/if}
+                {/if}
+              </span>
               <span class="magnify" aria-hidden="true"><SearchIcon /></span>
             <span class="capture-hint" aria-hidden="true"><span class="hint-desktop">{copy.captureHint}</span><span class="hint-mobile">{pageLanguage === 'es' ? 'Pulsa para ampliar' : pageLanguage === 'ca' ? 'Toca per ampliar' : 'Tap to enlarge'}</span></span></button></div>
           {:else if slide.kind === 'bridge1'}
