@@ -321,7 +321,7 @@
   @media (max-width: 767px) { :global(.steps-mobile-break) { display: block; } }
   :global(.steps-cta) { margin-top: 1.25rem; }
   .steps-intro :global(strong) { font-weight: 700; }
-  .step-title-ink { font: inherit; color: #233f4e; background-color: transparent; transition: background-color 900ms var(--ease-calma); padding: .04em .18em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .step-title-ink { font: inherit; color: var(--step-ink); background-color: var(--step-accent); transition: none; padding: .04em .18em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
   .program-steps-section,
   .program-steps-anchor {
@@ -334,6 +334,8 @@
   }
 
   .program-step {
+    --step-accent: #8cd0d6;
+    --step-ink: #233f4e;
     overflow: visible;
     transition:
       opacity var(--dur-entrada) var(--ease-calma),
@@ -361,9 +363,9 @@
   :global(.program-step[data-scroll-active='true']) .program-step__point-mobile,
   :global(.program-step[data-scroll-active='true']) .program-step__point { border-color: transparent; }
 
-  .program-step__point-mobile, .program-step__point { background: #8cd0d6; color: #233f4e; font-weight: 400; text-shadow: none; }
-  :global(.program-step[data-reached='true']) .program-step__point-mobile, :global(.program-step[data-reached='true']) .program-step__point { background: #4083a7; color: #fff; font-weight: 600; text-shadow: 0 0 3px #071a2580; }
-  :global(.program-step[data-visited='true']) .step-title-ink { background-color: rgba(140, 208, 214, .55); }
+  :global(.program-step[data-reached='true']) { --step-accent: #4083a7; --step-ink: #fff; }
+  .program-step__point-mobile, .program-step__point { background: var(--step-accent); color: var(--step-ink); font-weight: 400; text-shadow: none; }
+  :global(.program-step[data-reached='true']) .program-step__point-mobile, :global(.program-step[data-reached='true']) .program-step__point { font-weight: 600; text-shadow: 0 0 3px #071a2580; }
   @media (min-width: 1024px) {
     :global(.program-steps-track:has(.program-step[data-scroll-active='true']) .program-step[data-scroll-active='false'] .program-step__surface) { filter: blur(.6px); opacity: .88; }
   }
@@ -473,8 +475,8 @@
       justify-content: center;
       border-radius: 9999px;
       border: 2px solid transparent;
-      background: #8cd0d6;
-      color: #233f4e;
+      background: var(--step-accent);
+      color: var(--step-ink);
       box-shadow: 0 6px 16px rgba(14, 29, 38, 0.05);
       font-size: 30px;
       font-weight: 400;
