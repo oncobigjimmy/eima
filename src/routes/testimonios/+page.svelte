@@ -7,7 +7,7 @@
   import { testimonialUi } from '$lib/data/testimonial-copy';
   import { standardEntry } from '$lib/actions/standardEntry';
   import { fade } from 'svelte/transition';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { getTestimonialsCopy } from '$lib/i18n/testimonials';
   import { getAbsoluteUrl, getAlternateLinks, getLanguageFromPath, getLocalizedPath } from '$lib/i18n/routes';
@@ -16,6 +16,8 @@
   import { dialog } from '$lib/actions/dialog';
   import { motionDuration } from '$lib/motion';
   import { scrollContrast } from '$lib/actions/scrollContrast';
+
+  const page = createPageStore();
 
   let activeTab = $page.url.searchParams.get('tab') === 'escritas' || $page.url.hash === '#historias' ? 'escritas' : 'videos';
   /** @type {HTMLDivElement} */

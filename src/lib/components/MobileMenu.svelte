@@ -1,6 +1,6 @@
 <script>
   import { selectedSituation } from '$lib/data/situation';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import LanguageSelector from '$lib/components/LanguageSelector.svelte';
   import { getCopy, getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
@@ -8,6 +8,8 @@
   import { getHeaderLinks } from '$lib/i18n/headerLinks';
   import PrimaryCta from '$lib/components/PrimaryCta.svelte';
   import { dialog } from '$lib/actions/dialog';
+
+  const page = createPageStore();
 
   export let mobileMenuOpen = false;
   export let onClose = () => {};

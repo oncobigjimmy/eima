@@ -3,11 +3,13 @@
   import { selectedSituation } from '$lib/data/situation';
   import BrandLogo from '$lib/components/BrandLogo.svelte';
   import { site } from '$lib/site';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { getCopy, getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
   import { getLanguageFromPath } from '$lib/i18n/routes';
   import { getHeaderLinks } from '$lib/i18n/headerLinks';
+
+  const page = createPageStore();
 
   const year = new Date().getFullYear();
   /** @type {HTMLElement} */

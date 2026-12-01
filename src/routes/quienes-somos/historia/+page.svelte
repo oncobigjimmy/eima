@@ -6,7 +6,7 @@
   import { site } from '$lib/site';
   import { onMount, tick } from 'svelte';
   import { fade } from 'svelte/transition';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
   import { getStoryCopy } from '$lib/i18n/story';
@@ -15,6 +15,8 @@
   import { dialog } from '$lib/actions/dialog';
   import { scrollContrast } from '$lib/actions/scrollContrast';
   import { motionDuration } from '$lib/motion';
+
+  const page = createPageStore();
 
   let activeId = 'miquel';
   let storyFadeDuration = 250;

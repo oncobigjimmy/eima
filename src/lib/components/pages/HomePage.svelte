@@ -1,12 +1,14 @@
 <script>
   import { site } from '$lib/site';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import HomeReviewSections from '$lib/components/sections/HomeReviewSections.svelte';
   import HeroSection from '$lib/components/sections/HeroSection.svelte';
   import ValuePropsSection from '$lib/components/sections/ValuePropsSection.svelte';
   import { getCopy } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
   import { getAbsoluteUrl, getAlternateLinks, getLanguageFromPath, getLocalizedPath } from '$lib/i18n/routes';
+
+  const page = createPageStore();
 
   $: pageLanguage = getLanguageFromPath($page.url.pathname) ?? $language;
   $: homeCopy = getCopy(pageLanguage).home;

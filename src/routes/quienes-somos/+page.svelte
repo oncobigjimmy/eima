@@ -1,10 +1,12 @@
 <script>
   import { site } from '$lib/site';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { language } from '$lib/i18n/language';
   import { getAboutCopy } from '$lib/i18n/about';
   import AboutEsSections from '$lib/components/sections/AboutEsSections.svelte';
   import { getAbsoluteUrl, getAlternateLinks, getLanguageFromPath, getLocalizedPath } from '$lib/i18n/routes';
+
+  const page = createPageStore();
   $: pageLanguage = getLanguageFromPath($page.url.pathname) ?? $language;
   $: meta = getAboutCopy(pageLanguage).meta;
   $: canonicalUrl = getAbsoluteUrl(getLocalizedPath($page.url.pathname, pageLanguage));

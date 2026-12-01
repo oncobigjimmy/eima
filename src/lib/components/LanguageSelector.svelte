@@ -1,10 +1,12 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { tick } from 'svelte';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { LANGUAGES, type Language } from '$lib/i18n/copy';
   import { language, setLanguage } from '$lib/i18n/language';
   import { getLanguageFromPath, getLocalizedHash, getLocalizedPath } from '$lib/i18n/routes';
+
+  const page = createPageStore();
 
   export let light = false;
   export let compact = false;
@@ -63,7 +65,7 @@
     onSelect();
 
     if (nextUrl !== currentUrl) {
-      goto(nextUrl, { noScroll: true, keepFocus: true });
+      goto(nextUrl, { reset: false });
     }
   }
 

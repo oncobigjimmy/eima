@@ -734,7 +734,7 @@ const examples: Record<string, { quote: LocalizedText; highlight: LocalizedText 
     highlight: { es: 'Me he sentido acompañada', ca: 'M’he sentit acompanyada', en: 'I have felt supported' }
   }
 };
-const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","eima-adaptation-7","eima-adaptation-11"];
+const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","acompanamiento-animos","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","eima-adaptation-7","eima-adaptation-11"];
 const chapterByCategory: Record<PatientCategory, TestimonialChapter> = { progress: 'recupera', 'difficult-day': 'dificiles', 'eima-adaptation': 'acompanamos' };
 const pendingText = (): LocalizedText => ({ es: null, ca: null, en: null });
 // Initials confirmed by the user against the review catalogue. R16 was confirmed as P. in the final selection.
@@ -997,6 +997,32 @@ const featuredOverrides: Record<string, Partial<WrittenTestimonial>> = {
 };
 
 export const writtenTestimonials: WrittenTestimonial[] = [
+  {
+    "id": "acompanamiento-animos",
+    "image": "/patient-responses/acompanamiento-animos.png",
+    "chapter": "acompanamos",
+    "initial": "A.",
+    "quote": {
+      "es": "…gracias a tus esfuerzos y a darme caña, aún cuando no me apetecía…",
+      "ca": "…gràcies als teus esforços i a donar-me canya, encara que no en tengués ganes…",
+      "en": "…thanks for all your effort and for pushing me, even when I didn’t feel like it…"
+    },
+    "highlight": {
+      "es": "darme caña",
+      "ca": "donar-me canya",
+      "en": "pushing me"
+    },
+    "featured": true,
+    "markers": [],
+    "width": 942,
+    "height": 451,
+    "alt": "Mensaje de agradecimiento de A. por el apoyo y los ánimos recibidos.",
+    "caption": {
+      "es": "…gracias a tus esfuerzos y a darme caña, aún cuando no me apetecía…",
+      "ca": "…gràcies als teus esforços i a donar-me canya, encara que no en tengués ganes…",
+      "en": "…thanks for all your effort and for pushing me, even when I didn’t feel like it…"
+    }
+  } satisfies WrittenTestimonial,
   {
     id: 'dificiles-hoy-costaba-todo',
     image: '/patient-responses/dificiles-hoy-costaba-todo.jpg',

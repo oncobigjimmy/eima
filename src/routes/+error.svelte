@@ -1,10 +1,12 @@
 <script>
   import { selectedSituation } from '$lib/data/situation';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { language } from '$lib/i18n/language';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import PrimaryCta from '$lib/components/PrimaryCta.svelte';
   import { getLanguageFromPath, getRoutePath } from '$lib/i18n/routes';
+
+  const page = createPageStore();
 
   const messages = {
     es: { missing: 'Página no encontrada', error: 'Ha ocurrido un error', missingDescription: 'La página que buscas no existe o ha sido movida.', errorDescription: 'Algo ha salido mal. Inténtalo de nuevo o vuelve al inicio.', home: 'Volver al inicio', contact: 'Contactar' },

@@ -7,7 +7,7 @@ const htmlLanguageByCode = {
   en: 'en'
 };
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 export const handle = async ({ event, resolve }) => {
   const language = getLanguageFromPath(event.url.pathname) ?? 'es';
   const htmlLanguage = htmlLanguageByCode[language] ?? htmlLanguageByCode.es;

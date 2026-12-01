@@ -1,8 +1,10 @@
 <script>
   import { selectedSituation } from '$lib/data/situation';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
+
+  const page = createPageStore();
 
   $: pathname = $page.url.pathname;
   $: isBlog = pathname === '/blog' || pathname.startsWith('/blog/');

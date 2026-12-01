@@ -2,7 +2,7 @@
   import { selectedSituation } from '$lib/data/situation';
   import { site } from '$lib/site';
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import ProgramStepsSection from '$lib/components/sections/ProgramStepsSection.svelte';
   import ProgramFitSection from '$lib/components/sections/ProgramFitSection.svelte';
   import ProgramFaqSection from '$lib/components/sections/ProgramFaqSection.svelte';
@@ -14,6 +14,8 @@
   import PrimaryCta from '$lib/components/PrimaryCta.svelte';
   import { watchReducedMotion } from '$lib/motion';
   import TypedSequence from '$lib/components/TypedSequence.svelte';
+
+  const page = createPageStore();
 
   let programCopy = getProgramCopy('es');
   let phrases = programCopy.hero.phrases;

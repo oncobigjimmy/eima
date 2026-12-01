@@ -4,7 +4,7 @@
   import { restoreSituation } from '$lib/data/situation';
   onMount(restoreSituation);
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import '@fontsource/material-symbols-rounded/300.css';
   import interLightFont from '@fontsource/inter/files/inter-latin-300-normal.woff2?url';
   import '../app.css';
@@ -21,6 +21,8 @@
   import { getLanguageFromPath, getRouteKey } from '$lib/i18n/routes';
   import { getBlogPostId } from '$lib/i18n/blog-routes';
   import { getSiteSchema, languageLocales, serializeJsonLd } from '$lib/seo';
+
+  const page = createPageStore();
 
   const ogLocaleByLanguage = languageLocales;
 

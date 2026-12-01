@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 import { DEFAULT_LANGUAGE, getHtmlLang, isLanguage, type Language } from './copy';
 import { getLanguageFromPath } from './routes';

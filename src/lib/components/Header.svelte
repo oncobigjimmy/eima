@@ -6,12 +6,14 @@
   import { afterNavigate } from '$app/navigation';
   import { surfaceIsDark } from '$lib/actions/ctaSurface';
   import { pageSurfaces } from '$lib/actions/pageSurfaces';
-  import { page } from '$app/stores';
+  import { createPageStore } from '$lib/page-store';
   import LanguageSelector from '$lib/components/LanguageSelector.svelte';
   import { getCopy, getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
   import { getLanguageFromPath, getRouteKey, getRoutePath } from '$lib/i18n/routes';
   import { getHeaderLinks } from '$lib/i18n/headerLinks';
+
+  const page = createPageStore();
 
   export let mobileMenuOpen = false;
 
