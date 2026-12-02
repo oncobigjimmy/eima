@@ -51,7 +51,7 @@
   }));
 </script>
 
-<section class="home-hero relative isolate w-full overflow-hidden" style="min-height: 92vh;" data-water-media>
+<section class="home-hero hero-video-backdrop relative isolate w-full overflow-hidden" style="min-height: 92vh;" data-water-media>
   <video
     bind:this={heroVideo}
     class="absolute inset-0 h-full w-full object-cover"
@@ -59,7 +59,7 @@
     muted
     loop
     playsinline
-    poster="/hero.jpg"
+    data-hero-video
     aria-hidden="true"
   >
     <source src="/videos/hero.mp4" type="video/mp4" />

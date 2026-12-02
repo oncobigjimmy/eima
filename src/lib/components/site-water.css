@@ -1,6 +1,6 @@
 .site-water-layout {
   isolation: isolate;
-  --water-mist: radial-gradient(ellipse at 80% 0, #bfdae8, #e8e8f6 72%);
+  --water-mist: radial-gradient(ellipse at 14% 25%, #f8fcff 0, transparent 37%), radial-gradient(ellipse at 85% 4%, #bfdae8, #e8e8f6 72%);
   --water-deep: radial-gradient(ellipse at 80% 0, #245b7d, #233f4e 70%);
 }
 
@@ -99,3 +99,8 @@
   inset: 0 0 -18px;
   mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
 }
+
+/* First paint and video fallback use the current marine palette. */
+.hero-video-backdrop { background: var(--water-deep); }
+.site-water-layout:not(.water-rendered, .water-no-gl) [data-water-tone="mist"] { background-image: var(--water-mist); }
+.site-water-layout:not(.water-rendered, .water-no-gl) [data-water-tone="deep"] { background-image: var(--water-deep); }

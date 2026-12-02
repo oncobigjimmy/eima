@@ -73,7 +73,7 @@
 </svelte:head>
 
 <div class:program-es-rhythm={true}>
-<section class="program-hero relative w-full overflow-hidden" data-water-media>
+<section class="program-hero hero-video-backdrop relative w-full overflow-hidden" data-water-media>
   <video
     bind:this={heroVideo}
     class="absolute inset-0 h-full w-full object-cover"
@@ -82,7 +82,7 @@
     loop
     playsinline
     preload="auto"
-    poster="/hero.jpg"
+    data-hero-video
     aria-hidden="true"
   >
     <source src="/videos/como-funciona-hero.mp4" type="video/mp4" />

@@ -83,7 +83,9 @@
   {@html schemaHtml}
 </svelte:head>
 
-<PageLoader />
+{#key $page.url.pathname}
+  <PageLoader />
+{/key}
 <div class="site-water-layout min-h-screen bg-default text-primary" use:siteWater use:typographyPreview={$page.url.searchParams.get('titulos') === 'playfair' ? 'playfair' : 'newsreader'}>
   <canvas id="water" aria-hidden="true"></canvas>
   <div class="scroll-progress" style={`--scroll-progress: ${scrollProgress}`} aria-hidden="true"></div>
