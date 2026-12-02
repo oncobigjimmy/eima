@@ -321,7 +321,7 @@
   @media (max-width: 767px) { :global(.steps-mobile-break) { display: block; } }
   :global(.steps-cta) { margin-top: 1.25rem; }
   .steps-intro :global(strong) { font-weight: 700; }
-  .step-title-ink { font: inherit; color: var(--step-ink); background-color: var(--step-accent); transition: none; padding: .04em .18em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .step-title-ink { font: inherit; color: var(--step-ink); background-color: var(--step-accent); transition: none; padding: calc(.04em + 2px) .18em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
   .program-steps-section,
   .program-steps-anchor {
