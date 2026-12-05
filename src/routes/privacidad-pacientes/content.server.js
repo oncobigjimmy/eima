@@ -3,7 +3,7 @@ import { site } from '$lib/site';
 export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
     <header class="border-b border-current/20 pb-6">
       <div class="mb-4 text-sm">Eima Salut <span aria-hidden="true">·</span> Borrador para revisión</div>
-      <h1 class="font-display-serif text-[clamp(2.375rem,5vw,3.75rem)] leading-[1.1] text-balance">Política de <em>privacidad de pacientes</em></h1>
+      <h1 class="font-display-serif text-[clamp(2.375rem,5vw,3.75rem)] leading-[1.1] text-balance">Política de privacidad</h1>
     </header>
 
     <h2>1. Nuestro compromiso contigo</h2>
@@ -14,7 +14,7 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
       <li><strong>Responsable del tratamiento:</strong> [Identidad legal del responsable o corresponsables].</li>
       <li><strong>Domicilio profesional:</strong> [Pendiente de completar].</li>
       <li><strong>Correo electrónico:</strong> <a href="mailto:${site.email}">${site.email}</a>.</li>
-      <li><strong>WhatsApp:</strong> <a href="https://wa.me/${site.whatsappNumber}">[Número de contacto]</a>.</li>
+      <li><strong>WhatsApp:</strong> <a href="https://wa.me/${site.whatsappNumber}">${site.phone}</a>.</li>
     </ul>
 
     <h2>3. ¿Qué información recogemos?</h2>
@@ -72,7 +72,7 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
     <p>Para ejercer tus derechos o resolver cualquier duda sobre tu privacidad, puedes contactar con nosotros mediante:</p>
     <ul>
       <li>Correo electrónico: <a href="mailto:${site.email}">${site.email}</a>.</li>
-      <li>WhatsApp: <a href="https://wa.me/${site.whatsappNumber}">[Número de contacto]</a>.</li>
+      <li>WhatsApp: <a href="https://wa.me/${site.whatsappNumber}">${site.phone}</a>.</li>
     </ul>
     <p>Asimismo, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es/">www.aepd.es</a>).</p>
 
