@@ -10,6 +10,7 @@
   import { getHeaderLinks } from '$lib/i18n/headerLinks';
 
   const page = createPageStore();
+  export let solidDark = false;
 
   const year = new Date().getFullYear();
   const patientPrivacyLink = {
@@ -44,12 +45,12 @@
   $: brandName = site.name;
 </script>
 
-<footer class="footer" class:dark-background={darkBackground} bind:this={footer} data-water-tone="mist">
+<footer class="footer" class:dark-background={solidDark || darkBackground} bind:this={footer} data-water-tone="mist">
   <div
     class="footer-main-grid mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4 md:gap-0 md:px-10"
   >
     <div class="flex flex-col items-center justify-center border-b pb-8 md:items-start md:border-b-0 md:border-r md:pb-0 md:pr-6">
-      <BrandLogo id="footer-logo" light={darkBackground} class="h-20 w-auto md:h-24" />
+      <BrandLogo id="footer-logo" light={solidDark || darkBackground} class="h-20 w-auto md:h-24" />
     </div>
 
     <div

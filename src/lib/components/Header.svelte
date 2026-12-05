@@ -16,6 +16,7 @@
   const page = createPageStore();
 
   export let mobileMenuOpen = false;
+  export let solidDark = false;
 
   let mounted = false;
   let scrolled = false;
@@ -97,9 +98,8 @@
     routeKey === 'contact' ||
     routeKey === 'testimonials' ||
     isBlog;
-  $: transparent = mounted && hasDarkHero && !scrolled && !mobileMenuOpen;
-  $: isErrorPage = $page.status >= 400;
-  $: lightHeader = transparent || (waterDark ?? sectionDark) || isErrorPage || mobileMenuOpen;
+  $: transparent = !solidDark && mounted && hasDarkHero && !scrolled && !mobileMenuOpen;
+  $: lightHeader = transparent || (waterDark ?? sectionDark) || solidDark || mobileMenuOpen;
   $: solidHeaderClass = 'bg-[#F8F4F0]';
 </script>
 
@@ -109,9 +109,9 @@
   bind:this={headerNode}
   data-surface={lightHeader ? 'dark' : 'light'}
   data-menu-open={mobileMenuOpen}
-  data-water-header={mounted && !transparent && !mobileMenuOpen && !isErrorPage}
+  data-water-header={mounted && !transparent && !mobileMenuOpen && !solidDark}
   class="fixed top-0 z-40 w-full transition-colors duration-300
-    {mobileMenuOpen || isErrorPage ? 'bg-[#233F4E]' : transparent ? 'bg-transparent' : sectionDark ? 'bg-[#233F4E]' : solidHeaderClass}"
+    {mobileMenuOpen || solidDark ? 'bg-[#233F4E]' : transparent ? 'bg-transparent' : sectionDark ? 'bg-[#233F4E]' : solidHeaderClass}"
 >
   <canvas class="header-water" aria-hidden="true"></canvas>
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">

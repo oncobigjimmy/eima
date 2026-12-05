@@ -37,6 +37,7 @@
 
   $: urlLanguage = getLanguageFromPath($page.url.pathname);
   $: isPatientPrivacy = $page.url.pathname === '/privacidad-pacientes' && $page.status < 400;
+  $: solidDark = isPatientPrivacy || $page.status >= 400;
   $: if (urlLanguage) setLanguage(urlLanguage);
   $: currentLanguage = urlLanguage ?? 'es';
   $: ogLocale = ogLocaleByLanguage[currentLanguage] ?? ogLocaleByLanguage.es;
@@ -84,25 +85,25 @@
   {@html schemaHtml}
 </svelte:head>
 
-{#if !isPatientPrivacy}
+{#if !solidDark}
   {#key $page.url.pathname}
     <PageLoader />
   {/key}
 {/if}
-<div class="site-water-layout min-h-screen bg-default text-primary" use:siteWater use:typographyPreview={$page.url.searchParams.get('titulos') === 'playfair' ? 'playfair' : 'newsreader'}>
+<div class="site-water-layout min-h-screen {solidDark ? 'bg-[#233f4e] text-white' : 'bg-default text-primary'}" use:siteWater={!solidDark} use:typographyPreview={$page.url.searchParams.get('titulos') === 'playfair' ? 'playfair' : 'newsreader'}>
   <canvas id="water" aria-hidden="true"></canvas>
   <div class="scroll-progress" style={`--scroll-progress: ${scrollProgress}`} aria-hidden="true"></div>
   <div class="mobile-scroll-rail" class:mobile-scroll-rail--visible={scrollProgress > 0 && scrollThumbRatio < 1 && !mobileMenuOpen} aria-hidden="true">
     <div class="mobile-scroll-track"><span style={`height: ${scrollThumbRatio * 100}%; top: ${scrollProgress * (1 - scrollThumbRatio) * 100}%`}></span></div>
   </div>
-  <Header bind:mobileMenuOpen />
+  <Header bind:mobileMenuOpen {solidDark} />
   <MobileMenu {mobileMenuOpen} onClose={closeMobileMenu} />
 
   <main>
     <slot />
   </main>
 
-  <Footer />
+  <Footer {solidDark} />
   {#if !isPatientPrivacy && getRouteKey($page.url.pathname) !== 'contact'}<FloatingWhatsApp />{/if}
 </div>
 

@@ -51,5 +51,7 @@
   .error-description { margin: 1rem auto 0; max-width: 32rem; font-family: 'Inter', Arial, sans-serif; font-size: 18px; line-height: 1.65; }
   .error-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2rem; margin-top: 2.5rem; }
   .error-actions :global(.primary-cta.error-home:hover), .error-actions :global(.primary-cta.error-home:focus-visible) { background: white; color: #233f4e; }
+  .error-actions :global(.error-home:is(:hover, :focus-visible) .primary-cta__label) { text-shadow: none; }
+  .error-actions :global(.error-home:is(:hover, :focus-visible) .cta-arrow-swap svg) { filter: none; }
   @media (max-width: 639px) { .error-page { padding-top: 7rem; } .error-actions { flex-direction: column; } }
 </style>

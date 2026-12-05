@@ -69,6 +69,7 @@ export function getRouteKey(pathname: string): LocalizedRouteKey | null {
 
 export function getLanguageFromPath(pathname: string): Language | null {
   const normalized = normalizePath(pathname);
+  if (normalized === '/privacidad-pacientes') return 'es';
 
   if (normalized === '/ca' || normalized.startsWith('/ca/')) return 'ca';
   if (normalized === '/en' || normalized.startsWith('/en/')) return 'en';

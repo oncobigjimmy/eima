@@ -364,13 +364,22 @@ function startWater(root, motion, restart) {
   return stop;
 }
 
-/** @param {HTMLElement} root */
-export function siteWater(root) {
+/** @param {HTMLElement} root @param {boolean} enabled */
+export function siteWater(root, enabled) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let stop = startWater(root, motion, refresh);
-  function refresh() { stop(); stop = startWater(root, motion, refresh); }
+  let stop;
+  function refresh() {
+    stop?.();
+    stop = enabled ? startWater(root, motion, refresh) : undefined;
+  }
+  refresh();
   motion.addEventListener('change', refresh);
   return {
-    destroy() { motion.removeEventListener('change', refresh); stop(); }
+    update(active) {
+      if (enabled === active) return;
+      enabled = active;
+      refresh();
+    },
+    destroy() { motion.removeEventListener('change', refresh); stop?.(); }
   };
 }
