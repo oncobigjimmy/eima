@@ -43,7 +43,7 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>5. ¿Qué nos permite tratar tus datos?</h2>
     <p>El tratamiento de tus datos se fundamenta, según su finalidad, en la prestación del servicio solicitado, el cumplimiento de nuestras obligaciones legales y la prestación de asistencia sanitaria por profesionales sujetos al secreto profesional.</p>
-    <p>Estas bases jurídicas se corresponden con los artículos 6.1.b, 6.1.c y 9.2.h del Reglamento General de Protección de Datos, cuando resulten aplicables.</p>
+    <p>Estas bases jurídicas se corresponden con los <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX%3A32016R0679#art_6">artículos 6.1.b y 6.1.c</a> y el <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX%3A32016R0679#art_9">artículo 9.2.h</a> del Reglamento General de Protección de Datos, cuando resulten aplicables.</p>
     <p>Cuando una finalidad requiera tu <strong>consentimiento específico</strong>, te lo solicitaremos de forma independiente.</p>
 
     <h2>6. ¿Quién puede acceder a tu información?</h2>
@@ -64,8 +64,8 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>9. ¿Durante cuánto tiempo conservamos tus datos?</h2>
     <p>Cada periodo de servicio dura <strong>tres meses</strong>. Si decides no renovar, el servicio finaliza al término del periodo contratado.</p>
-    <p>Cuando finalice el seguimiento y dejemos de estar en contacto, eliminaremos los datos personales que ya no sean necesarios y cuya conservación no sea obligatoria.</p>
-    <p>La documentación clínica que debamos conservar se guardará durante los plazos exigidos por la normativa aplicable.</p>
+    <p>Actualmente eliminamos los datos al finalizar el seguimiento, cuando dejamos de estar en contacto.</p>
+    <p>La conservación de la documentación clínica está sujeta al <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">artículo 17 de la Ley 41/2002</a>, cuando resulte aplicable.</p>
 
     <h2>10. ¿Cuáles son tus derechos?</h2>
     <p>Puedes solicitar el <strong>acceso, rectificación, supresión, limitación, oposición o portabilidad</strong> de tus datos, cuando corresponda legalmente.</p>
