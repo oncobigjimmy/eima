@@ -37,7 +37,7 @@
 
   $: urlLanguage = getLanguageFromPath($page.url.pathname);
   $: isPatientPrivacy = $page.url.pathname === '/privacidad-pacientes' && $page.status < 400;
-  $: darkPage = isPatientPrivacy || $page.status >= 400;
+  $: darkPage = $page.status >= 400;
   $: if (urlLanguage) setLanguage(urlLanguage);
   $: currentLanguage = urlLanguage ?? 'es';
   $: ogLocale = ogLocaleByLanguage[currentLanguage] ?? ogLocaleByLanguage.es;
@@ -85,7 +85,7 @@
   {@html schemaHtml}
 </svelte:head>
 
-{#if !darkPage}
+{#if !darkPage && !isPatientPrivacy}
   {#key $page.url.pathname}
     <PageLoader />
   {/key}
