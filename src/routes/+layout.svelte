@@ -36,7 +36,7 @@
   afterNavigate(closeMobileMenu);
 
   $: urlLanguage = getLanguageFromPath($page.url.pathname);
-  $: isPatientPrivacy = $page.url.pathname === '/privacidad-pacientes' && $page.status < 400;
+  $: isPatientPrivacy = getRouteKey($page.url.pathname) === 'patientPrivacy' && $page.status < 400;
   $: darkPage = $page.status >= 400;
   $: if (urlLanguage) setLanguage(urlLanguage);
   $: currentLanguage = urlLanguage ?? 'es';

@@ -35,6 +35,7 @@ const esCopy = {
     legalLinks: [
       { href: '/terminos', label: 'Términos y condiciones' },
       { href: '/politica-privacidad', label: 'Política de privacidad' },
+      { href: '/privacidad-pacientes', label: 'Privacidad de pacientes' },
       { href: '/politica-cookies', label: 'Política de cookies' }
     ],
     phone: 'Teléfono',
@@ -264,6 +265,7 @@ const caCopy = {
     legalLinks: [
       { href: '/terminos', label: 'Termes i condicions' },
       { href: '/politica-privacidad', label: 'Política de privacitat' },
+      { href: '/ca/privacitat-pacients', label: 'Privacitat de pacients' },
       { href: '/politica-cookies', label: 'Política de cookies' }
     ],
     phone: 'Telèfon',
@@ -494,6 +496,7 @@ const enCopy = {
     legalLinks: [
       { href: '/terminos', label: 'Terms and conditions' },
       { href: '/politica-privacidad', label: 'Privacy policy' },
+      { href: '/en/patient-privacy', label: 'Patient privacy' },
       { href: '/politica-cookies', label: 'Cookie policy' }
     ],
     phone: 'Phone',

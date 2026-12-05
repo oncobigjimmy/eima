@@ -13,11 +13,6 @@
   export let darkPage = false;
 
   const year = new Date().getFullYear();
-  const patientPrivacyLink = {
-    href: '/privacidad-pacientes',
-    label: 'Privacidad de pacientes',
-    enabled: false
-  };
   /** @type {HTMLElement} */
   let footer;
   let darkBackground = false;
@@ -38,9 +33,7 @@
   $: currentLanguage = routeLanguage ?? $language;
   $: copy = getCopy(currentLanguage);
   $: pageLinks = getHeaderLinks(currentLanguage);
-  $: legalLinks = patientPrivacyLink.enabled && currentLanguage === 'es'
-    ? [...copy.footer.legalLinks, patientPrivacyLink]
-    : copy.footer.legalLinks;
+  $: legalLinks = copy.footer.legalLinks;
   $: whatsappHref = getWhatsAppHref(currentLanguage, pathname === '/', $selectedSituation);
   $: brandName = site.name;
 </script>

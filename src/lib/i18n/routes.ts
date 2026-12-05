@@ -4,10 +4,15 @@ import { getBlogPostId, getBlogPostPath } from './blog-routes';
 
 export const SITE_URL = site.url;
 
-export type LocalizedRouteKey = 'home' | 'program' | 'about' | 'story' | 'contact' | 'testimonials' | 'blog';
+export type LocalizedRouteKey = 'home' | 'program' | 'about' | 'story' | 'contact' | 'testimonials' | 'blog' | 'patientPrivacy';
 
 export const localizedRoutes: Record<LocalizedRouteKey, Record<Language, string>> = {
   blog: { es: '/blog', ca: '/ca/blog', en: '/en/blog' },
+  patientPrivacy: {
+    es: '/privacidad-pacientes',
+    ca: '/ca/privacitat-pacients',
+    en: '/en/patient-privacy'
+  },
   testimonials: {
     es: '/testimonios',
     ca: '/ca/testimonis',
@@ -69,7 +74,6 @@ export function getRouteKey(pathname: string): LocalizedRouteKey | null {
 
 export function getLanguageFromPath(pathname: string): Language | null {
   const normalized = normalizePath(pathname);
-  if (normalized === '/privacidad-pacientes') return 'es';
 
   if (normalized === '/ca' || normalized.startsWith('/ca/')) return 'ca';
   if (normalized === '/en' || normalized.startsWith('/en/')) return 'en';

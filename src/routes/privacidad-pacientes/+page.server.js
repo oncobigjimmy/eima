@@ -1,12 +1,15 @@
-import { dev } from '$app/env';
-import { error } from '@sveltejs/kit';
-import { patientPrivacyHtml } from './content.server';
+import { getLanguageFromPath } from '$lib/i18n/routes';
+import { patientPrivacyHtml, patientPrivacyCaHtml, patientPrivacyEnHtml } from './content.server';
 
-export const prerender = false;
+export const prerender = true;
 
-export function load({ setHeaders }) {
-  if (!dev) error(404, 'Página no encontrada');
+const policies = {
+  es: { title: 'Política de privacidad', html: patientPrivacyHtml },
+  ca: { title: 'Política de privacitat', html: patientPrivacyCaHtml },
+  en: { title: 'Privacy policy', html: patientPrivacyEnHtml }
+};
 
-  setHeaders({ 'cache-control': 'no-store' });
-  return { patientPrivacyHtml };
+export function load({ url }) {
+  const language = getLanguageFromPath(url.pathname) ?? 'es';
+  return { language, ...policies[language] };
 }

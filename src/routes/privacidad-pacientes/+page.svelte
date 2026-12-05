@@ -1,14 +1,21 @@
 <script>
+  import { getAbsoluteUrl, getAlternateLinks, getRoutePath } from '$lib/i18n/routes';
+
   export let data;
+  const alternates = getAlternateLinks('patientPrivacy');
 </script>
 
 <svelte:head>
-  <title>Política de privacidad | Eima Salut</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <title>{data.title} | Eima Salut</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href={getAbsoluteUrl(getRoutePath('patientPrivacy', data.language))} />
+  {#each alternates as alternate}
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  {/each}
 </svelte:head>
 
 <div class="patient-privacy">
-  {@html data.patientPrivacyHtml}
+  {@html data.html}
 </div>
 
 <style>

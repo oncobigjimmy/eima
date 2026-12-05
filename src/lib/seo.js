@@ -12,6 +12,7 @@ const names = {
     story: 'Nuestra historia',
     contact: 'Contacto',
     testimonials: 'Testimonios',
+    patientPrivacy: 'Privacidad de pacientes',
     blog: 'Blog'
   },
   ca: {
@@ -21,6 +22,7 @@ const names = {
     story: 'La nostra història',
     contact: 'Contacte',
     testimonials: 'Testimonis',
+    patientPrivacy: 'Privacitat de pacients',
     blog: 'Blog'
   },
   en: {
@@ -30,6 +32,7 @@ const names = {
     story: 'Our story',
     contact: 'Contact',
     testimonials: 'Testimonials',
+    patientPrivacy: 'Patient privacy',
     blog: 'Blog'
   }
 };
