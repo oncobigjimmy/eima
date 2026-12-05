@@ -25,7 +25,7 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="error-page" lang={pageLanguage}>
+<section class="error-page" lang={pageLanguage} data-water-page-tone="deep" data-water-tone="deep">
   <div class="error-content">
   <p class="error-code">{$page.status}</p>
   <h1>{title}</h1>

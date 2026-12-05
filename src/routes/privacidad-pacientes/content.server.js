@@ -1,6 +1,6 @@
 import { site } from '$lib/site';
 
-export const patientPrivacyHtml = `<article lang="es" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
+export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="deep" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
     <header class="border-b border-current/20 pb-6">
       <div class="mb-4 text-sm">Eima Salut <span aria-hidden="true">·</span> Borrador para revisión</div>
       <h1 class="font-display-serif text-[clamp(2.375rem,5vw,3.75rem)] leading-[1.1] text-balance">Política de privacidad de pacientes</h1>
