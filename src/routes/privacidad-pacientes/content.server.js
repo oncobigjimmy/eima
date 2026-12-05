@@ -48,10 +48,9 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>6. ¿Quién puede acceder a tu información?</h2>
     <p>Jaume Sansó Servera y Miquel Galmés Vives acceden a la información necesaria para prestarte el servicio.</p>
-    <p>Podemos utilizar herramientas digitales para gestionar la documentación, planificar el ejercicio y facilitar el seguimiento y la comunicación contigo.</p>
+    <p>Utilizamos servicios de <strong>mensajería y almacenamiento en la nube</strong> para comunicarnos contigo y gestionar la documentación. También podemos utilizar herramientas digitales para planificar el ejercicio y facilitar el seguimiento.</p>
     <p><strong>No vendemos tus datos personales.</strong></p>
     <p>Si es necesario coordinar tu atención con tu equipo de oncología, solo compartiremos la información imprescindible cuando exista una base jurídica adecuada.</p>
-    <p>[Completar información sobre proveedores, destinatarios y posibles transferencias internacionales de datos].</p>
 
     <h2>7. Uso de inteligencia artificial</h2>
     <p>Las herramientas de inteligencia artificial pueden servir como apoyo a nuestros profesionales en tareas de análisis, organización y elaboración de documentación.</p>
@@ -65,9 +64,8 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>9. ¿Durante cuánto tiempo conservamos tus datos?</h2>
     <p>Cada periodo de servicio dura <strong>tres meses</strong>. Si decides no renovar, el servicio finaliza al término del periodo contratado.</p>
-    <p>Conservaremos tus datos durante el tiempo necesario para prestar el servicio y cumplir las obligaciones legales y sanitarias aplicables.</p>
-    <p>La documentación clínica se conservará durante los plazos exigidos por la normativa vigente.</p>
-    <p>[Completar los plazos aplicables a cada categoría de información].</p>
+    <p>Cuando finalice el seguimiento y dejemos de estar en contacto, eliminaremos los datos personales que ya no sean necesarios y cuya conservación no sea obligatoria.</p>
+    <p>La documentación clínica que debamos conservar se guardará durante los plazos exigidos por la normativa aplicable.</p>
 
     <h2>10. ¿Cuáles son tus derechos?</h2>
     <p>Puedes solicitar el <strong>acceso, rectificación, supresión, limitación, oposición o portabilidad</strong> de tus datos, cuando corresponda legalmente.</p>
