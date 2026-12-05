@@ -36,6 +36,7 @@
   afterNavigate(closeMobileMenu);
 
   $: urlLanguage = getLanguageFromPath($page.url.pathname);
+  $: isPatientPrivacy = $page.url.pathname === '/privacidad-pacientes' && $page.status < 400;
   $: if (urlLanguage) setLanguage(urlLanguage);
   $: currentLanguage = urlLanguage ?? 'es';
   $: ogLocale = ogLocaleByLanguage[currentLanguage] ?? ogLocaleByLanguage.es;
@@ -83,9 +84,11 @@
   {@html schemaHtml}
 </svelte:head>
 
-{#key $page.url.pathname}
-  <PageLoader />
-{/key}
+{#if !isPatientPrivacy}
+  {#key $page.url.pathname}
+    <PageLoader />
+  {/key}
+{/if}
 <div class="site-water-layout min-h-screen bg-default text-primary" use:siteWater use:typographyPreview={$page.url.searchParams.get('titulos') === 'playfair' ? 'playfair' : 'newsreader'}>
   <canvas id="water" aria-hidden="true"></canvas>
   <div class="scroll-progress" style={`--scroll-progress: ${scrollProgress}`} aria-hidden="true"></div>
@@ -100,7 +103,7 @@
   </main>
 
   <Footer />
-  {#if getRouteKey($page.url.pathname) !== 'contact'}<FloatingWhatsApp />{/if}
+  {#if !isPatientPrivacy && getRouteKey($page.url.pathname) !== 'contact'}<FloatingWhatsApp />{/if}
 </div>
 
 <style>
