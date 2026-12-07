@@ -94,11 +94,11 @@
   .mobile-menu--dark .menu-panel { background: #233f4e; color: white; }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .menu-panel {
-      background: rgb(248 244 240 / 73%);
+      background: rgb(248 244 240 / 64%);
       -webkit-backdrop-filter: blur(22px) saturate(115%);
       backdrop-filter: blur(22px) saturate(115%);
     }
-    .mobile-menu--dark .menu-panel { background: rgb(20 40 52 / 66%); }
+    .mobile-menu--dark .menu-panel { background: rgb(20 40 52 / 58%); }
   }
   .mobile-menu { pointer-events: none; visibility: hidden; transition: visibility 0s 460ms; }
   .mobile-menu--open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
