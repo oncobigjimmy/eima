@@ -16,11 +16,13 @@
   const page = createPageStore();
 
   export let mobileMenuOpen = false;
+  export let mobileMenuDark = false;
   export let darkPage = false;
 
   let mounted = false;
   let scrolled = false;
   let sectionDark = false;
+  let sectionHasMedia = false;
   /** @type {boolean | null} */
   let waterDark = null;
   let previousScroll = 0, scrollingDown = true;
@@ -38,6 +40,7 @@
       const rect = section.getBoundingClientRect();
       return rect.top <= edge && rect.bottom > edge;
     });
+    sectionHasMedia = section?.hasAttribute('data-water-media') ?? false;
     // The first scroll leaves the transparent hero and adopts the next section.
     if (scrolled && hasDarkHero && section === sections[0]) section = sections[1] ?? section;
     sectionDark = surfaceIsDark(section ?? null);
@@ -99,7 +102,8 @@
     routeKey === 'testimonials' ||
     isBlog;
   $: transparent = !darkPage && mounted && hasDarkHero && !scrolled && !mobileMenuOpen;
-  $: lightHeader = transparent || (waterDark ?? sectionDark) || darkPage || mobileMenuOpen;
+  $: mobileMenuDark = darkPage || sectionHasMedia || (hasDarkHero && !scrolled) || (waterDark ?? sectionDark);
+  $: lightHeader = mobileMenuOpen ? mobileMenuDark : transparent || (waterDark ?? sectionDark) || darkPage;
   $: solidHeaderClass = 'bg-[#F8F4F0]';
 </script>
 
@@ -108,10 +112,9 @@
 <header
   bind:this={headerNode}
   data-surface={lightHeader ? 'dark' : 'light'}
-  data-menu-open={mobileMenuOpen}
   data-water-header={mounted && !transparent && !mobileMenuOpen}
   class="fixed top-0 z-40 w-full transition-colors duration-300
-    {mobileMenuOpen || darkPage ? 'bg-[#233F4E]' : transparent ? 'bg-transparent' : sectionDark ? 'bg-[#233F4E]' : solidHeaderClass}"
+    {mobileMenuOpen || transparent ? 'bg-transparent' : darkPage || sectionDark ? 'bg-[#233F4E]' : solidHeaderClass}"
 >
   <canvas class="header-water" aria-hidden="true"></canvas>
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">

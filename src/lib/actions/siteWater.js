@@ -132,8 +132,6 @@ function startWater(root, motion, restart) {
   let progressSurfaces = [];
   let goalsWater;
   const header = root.querySelector('header');
-  const menuWater = root.querySelector('.menu-water');
-  const mobileMenu = menuWater?.closest('#mobile-menu');
   const footer = root.querySelector('footer.footer');
   const headerCanvas = header.querySelector('.header-water');
   const headerContext = headerCanvas.getContext('2d');
@@ -276,17 +274,12 @@ function startWater(root, motion, restart) {
 
     if (water && !root.classList.contains('water-no-gl')) {
       const headerOn = header.dataset.waterHeader === 'true';
-      const menuOpen = mobileMenu?.getAttribute('aria-hidden') === 'false';
       const dictionaryRect = dictionaryWater && (STILL || dictionaryWater.parentElement.matches(':hover, .scroll-active'))
         ? dictionaryWater.getBoundingClientRect() : null;
       const dictionaryVisible = dictionaryRect && dictionaryRect.width > 0 && dictionaryRect.top < innerHeight && dictionaryRect.bottom > 0;
-      if (menuOpen || dictionaryVisible) {
+      if (dictionaryVisible) {
         water.draw(time, scrollY, 0, headerTones.deep);
-        if (menuOpen) {
-          copyWaterRegion(menuWater, mobileMenu.getBoundingClientRect());
-          copyWaterRegion(headerCanvas, headerCanvas.getBoundingClientRect());
-        }
-        if (dictionaryVisible) copyWaterRegion(dictionaryWater, dictionaryRect);
+        copyWaterRegion(dictionaryWater, dictionaryRect);
       }
       if (goalsWater && !goalsWater.closest('.pin:not(.payoff-ready)')) {
         const rect = goalsWater.getBoundingClientRect();
@@ -330,7 +323,6 @@ function startWater(root, motion, restart) {
   function invalidateTheme() { needsSample = true; schedule(); }
   const headerChanges = new MutationObserver(schedule);
   headerChanges.observe(header, { attributes: true, attributeFilter: ['data-water-header'] });
-  if (mobileMenu) headerChanges.observe(mobileMenu, { attributes: true, attributeFilter: ['aria-hidden'] });
   window.addEventListener('scroll', invalidateTheme, { passive: true, signal });
   window.addEventListener('resize', invalidateTheme, { signal });
   const headerSize = new ResizeObserver(() => {

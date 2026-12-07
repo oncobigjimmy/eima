@@ -61,20 +61,6 @@
   display: block;
 }
 
-.site-water-layout.water-rendered > header[data-menu-open="true"] {
-  background-color: transparent;
-}
-
-.site-water-layout.water-rendered > header[data-menu-open="true"] .header-water {
-  display: block;
-  height: calc(100% + 3px);
-  mask-image: none;
-}
-
-.site-water-layout.water-no-gl > header[data-menu-open="true"] {
-  background: var(--water-deep) fixed;
-}
-
 .site-water-layout.water-no-gl::before,
 .site-water-layout.water-no-gl::after,
 .site-water-layout.water-no-gl > header[data-water-header="true"]::before,

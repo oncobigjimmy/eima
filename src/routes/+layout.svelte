@@ -27,6 +27,7 @@
   const ogLocaleByLanguage = languageLocales;
 
   let mobileMenuOpen = false;
+  let mobileMenuDark = false;
   let scrollProgress = 0;
   let scrollThumbRatio = 1;
 
@@ -96,8 +97,8 @@
   <div class="mobile-scroll-rail" class:mobile-scroll-rail--visible={scrollProgress > 0 && scrollThumbRatio < 1 && !mobileMenuOpen} aria-hidden="true">
     <div class="mobile-scroll-track"><span style={`height: ${scrollThumbRatio * 100}%; top: ${scrollProgress * (1 - scrollThumbRatio) * 100}%`}></span></div>
   </div>
-  <Header bind:mobileMenuOpen {darkPage} />
-  <MobileMenu {mobileMenuOpen} onClose={closeMobileMenu} />
+  <Header bind:mobileMenuOpen bind:mobileMenuDark {darkPage} />
+  <MobileMenu {mobileMenuOpen} {mobileMenuDark} onClose={closeMobileMenu} />
 
   <main>
     <slot />
