@@ -3,6 +3,7 @@
   import { standardEntry } from '$lib/actions/standardEntry';
   import { draggableMarquee } from '$lib/actions/draggableMarquee';
   import { trackExplored } from '$lib/actions/trackExplored';
+  import { scrollContrast } from '$lib/actions/scrollContrast';
   import { watchReducedMotion } from '$lib/motion';
   import type { Language } from '$lib/i18n/copy';
   import { writtenTestimonials, testimonialChapters, type WrittenTestimonial } from '$lib/data/patient-responses';
@@ -62,6 +63,15 @@
 </script>
 
 <svelte:window on:pointerdown={outside} />
+{#snippet testimonialCard(item: WrittenTestimonial, duplicate = false)}
+  {#if item.image}
+    <PatientScreenshot {item} label={copy.expand} {duplicate} {open} />
+  {:else}
+    <blockquote class="written-card written-quote" data-testimonial-id={item.id} use:scrollContrast={'.written-stories'}>
+      «{item.caption[pageLanguage]}»
+    </blockquote>
+  {/if}
+{/snippet}
 <div class="written-stories" style:--stories-header-height={`${headerHeight}px`} use:trackExplored={{ top: headerHeight + controlsHeight, blocked: Boolean(enlarged) || completionOpen, onSeen: markExplored }}>
   <div class="desktop-filters" aria-label={copy.filter} use:standardEntry>
     {#each copy.filters as label, index}<button type="button" class:active={filter === index} aria-pressed={filter === index} on:click={() => select(index)}><span>{label} ({counts[index]})</span></button>{/each}
@@ -89,7 +99,7 @@
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div class="marquee-window" role="region" aria-label={copy.filters[index + 1]} tabindex="0" use:standardEntry use:draggableMarquee={{ paused: paused || Boolean(enlarged) || completionOpen, reverse: index % 2 === 1 }}><div class="marquee-track">
           {#each [false, true] as duplicate}<div class="marquee-copy" aria-hidden={duplicate}>
-            {#each row as item (item.image)}<PatientScreenshot {item} label={copy.expand} {duplicate} {open} />{/each}
+            {#each row as item (item.id)}{@render testimonialCard(item, duplicate)}{/each}
           </div>{/each}
         </div></div>
       {/each}
@@ -97,7 +107,7 @@
   {:else}
     {#key filter}
       <div class="written-grid">
-        {#each filtered as item, index (item.image)}<div class="written-slot" use:standardEntry={index}><PatientScreenshot {item} label={copy.expand} {open} /></div>{/each}
+        {#each filtered as item, index (item.id)}<div class="written-slot" use:standardEntry={index}>{@render testimonialCard(item)}</div>{/each}
       </div>
     {/key}
   {/if}
@@ -107,6 +117,7 @@
 
 <style>
   .written-stories { margin-top: 2rem; }
+  .written-quote { width: 100%; padding: 1.5rem; border-radius: 16px; background: #fff; color: #233f4e; font: 400 1.4rem/1.35 'Newsreader', Georgia, serif; }
   .desktop-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem; }
   .desktop-filters button { min-height: 44px; padding: .65rem 1.25rem; border: 1px solid #8cd0d688; border-radius: 999px; font-size: 14px; font-weight: 400; color: #f8f4f0; transition: background var(--dur-estado) var(--ease-calma), color var(--dur-estado) var(--ease-calma), box-shadow var(--dur-estado) var(--ease-calma), border-color var(--dur-estado) var(--ease-calma); }
   @media (min-width: 768px) and (hover: hover) and (pointer: fine) {

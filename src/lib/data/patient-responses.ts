@@ -998,6 +998,24 @@ const featuredOverrides: Record<string, Partial<WrittenTestimonial>> = {
 
 export const writtenTestimonials: WrittenTestimonial[] = [
   {
+    id: 'progreso-caminar-menos-esfuerzo',
+    image: '',
+    chapter: 'recupera',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    markers: [],
+    width: 0,
+    height: 0,
+    alt: '',
+    caption: {
+      es: 'Me cuesta menos caminar y hacer los ejercicios.',
+      ca: 'Em costa manco caminar i fer els exercicis.',
+      en: 'Less effort to walk, to do exercises.'
+    }
+  } satisfies WrittenTestimonial,
+  {
     "id": "acompanamiento-animos",
     "image": "/patient-responses/acompanamiento-animos.png",
     "chapter": "acompanamos",
