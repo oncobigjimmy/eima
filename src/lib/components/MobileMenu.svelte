@@ -68,7 +68,7 @@
           {isActive($page.url.pathname, link.href)
             ? 'font-bold'
             : 'font-light'}"
-        style={`--menu-link-delay: ${320 + index * 45}ms`}
+        style={`--menu-link-delay: ${75 + index * 24}ms`}
         on:click={onClose}
       >
         {link.label}
@@ -89,7 +89,7 @@
     background: #f8f4f0;
     color: #233f4e;
     transform: translateX(100%);
-    transition: transform 460ms cubic-bezier(.625,.05,0,1);
+    transition: transform 260ms cubic-bezier(.4,0,.7,.25);
   }
   .mobile-menu--dark .menu-panel { background: #233f4e; color: white; }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -100,13 +100,13 @@
     }
     .mobile-menu--dark .menu-panel { background: rgb(20 40 52 / 58%); }
   }
-  .mobile-menu { pointer-events: none; visibility: hidden; transition: visibility 0s 460ms; }
+  .mobile-menu { pointer-events: none; visibility: hidden; transition: visibility 0s 260ms; }
   .mobile-menu--open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
-  .mobile-menu--open .menu-panel { transform: translateX(0); }
+  .mobile-menu--open .menu-panel { transform: translateX(0); transition: transform 380ms var(--ease-calma); }
   .menu-link { border-color: color-mix(in srgb, currentColor 22%, transparent); }
-  .menu-link, .menu-controls { opacity: 0; transform: translateY(12px); transition: opacity 180ms ease, transform 180ms ease; }
-  .mobile-menu--open .menu-link, .mobile-menu--open .menu-controls { opacity: 1; transform: none; transition-duration: 280ms; transition-delay: var(--menu-link-delay, 300ms); }
+  .menu-link, .menu-controls { opacity: 0; transform: translateY(8px); transition: opacity 140ms ease, transform 140ms var(--ease-calma); }
+  .mobile-menu--open .menu-link, .mobile-menu--open .menu-controls { opacity: 1; transform: none; transition-duration: 240ms; transition-delay: var(--menu-link-delay, 170ms); }
   @media (prefers-reduced-motion: reduce) {
-    .mobile-menu, .menu-panel, .menu-link, .menu-controls { transition: none; }
+    .mobile-menu, .mobile-menu .menu-panel, .mobile-menu .menu-link, .mobile-menu .menu-controls { transition: none; }
   }
 </style>
