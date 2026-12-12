@@ -42,15 +42,10 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :root {
-    --eima-cursor: url('/eima-pointer.svg') 2 2;
-    --eima-action-cursor: var(--eima-cursor), pointer;
+  /* Keep the same arrow across links, media controls, and drag surfaces. */
+  *, *::before, *::after {
+    cursor: url('/eima-pointer.svg?v=11') 3 3, auto !important;
   }
-  body { cursor: var(--eima-cursor), auto; }
-  :where(a[href], button:not(:disabled), [role='button']:not([aria-disabled='true'])) {
-    cursor: var(--eima-action-cursor);
-  }
-  :where(input, textarea, [contenteditable='true']) { cursor: auto; }
 }
 
 /* Chrome/Edge's standard scrollbar properties override the detailed WebKit
@@ -146,7 +141,7 @@ body {
 
   button:not(:disabled),
   [role='button']:not([aria-disabled='true']) {
-    cursor: var(--eima-action-cursor, pointer);
+    cursor: pointer;
   }
 
   h1,

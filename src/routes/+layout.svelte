@@ -2,6 +2,8 @@
   import { site } from '$lib/site';
   import { onMount } from 'svelte';
   import { restoreSituation } from '$lib/data/situation';
+  import { desktopWheel } from '$lib/actions/desktopWheel';
+  onMount(desktopWheel);
   onMount(restoreSituation);
   import { afterNavigate } from '$app/navigation';
   import { createPageStore } from '$lib/page-store';

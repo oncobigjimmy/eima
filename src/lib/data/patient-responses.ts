@@ -675,6 +675,7 @@ export type WrittenTestimonial = {
   cleanBackground?: boolean;
   cropFormEdges?: boolean;
   lightMarkers?: boolean;
+  highlightOnOpenOnly?: boolean;
 };
 // Five home testimonials per chapter, in the final order approved by the user.
 // Confirmed initials are recorded below.
@@ -999,16 +1000,17 @@ const featuredOverrides: Record<string, Partial<WrittenTestimonial>> = {
 export const writtenTestimonials: WrittenTestimonial[] = [
   {
     id: 'progreso-caminar-menos-esfuerzo',
-    image: '',
+    image: '/patient-responses/progreso-caminar-menos-esfuerzo.jpg',
     chapter: 'recupera',
     initial: null,
     quote: pendingText(),
     highlight: pendingText(),
     featured: false,
-    markers: [],
-    width: 0,
-    height: 0,
-    alt: '',
+    markers: [{ x: 26.2, y: 72.2, width: 64.2, height: 9.7 }],
+    highlightOnOpenOnly: true,
+    width: 1086,
+    height: 403,
+    alt: 'I feel like do more things and walk more, today 6400 steps. Less effort to walk, to do exercises etc',
     caption: {
       es: 'Me cuesta menos caminar y hacer los ejercicios.',
       ca: 'Em costa manco caminar i fer els exercicis.',

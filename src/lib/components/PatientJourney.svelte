@@ -297,6 +297,12 @@
   .key-phrase { white-space: pre-line; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.42; font-weight: 300; font-style: italic; min-height: 0; margin: 0; text-align: center; }
   .quote-open { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: inherit; cursor: grab; }
   .key-phrase span { font: inherit; background: linear-gradient(rgba(64,131,167,.30), rgba(64,131,167,.30)) left center / 0% 84% no-repeat; padding-block: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .journey-card {
+      transition-duration: 720ms;
+      transition-timing-function: cubic-bezier(.15, 1, .42, 1);
+    }
+  }
   .key-phrase .marked { background-size: 100% 84%; transition: background-size 1100ms var(--ease-calma) 200ms; }
   .patient-initial { position: absolute; bottom: 12px; right: 18px; color: #fff; font: italic 400 19px/1.2 'Playfair Display', Georgia, serif; text-shadow: 0 1px 3px #071a2580; }
   .capture-group { position: relative; align-self: center; width: min(260px, 100%); }
