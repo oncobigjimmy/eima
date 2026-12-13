@@ -226,12 +226,12 @@
       {#each slides as slide, index}
         {@const distance = index - current + dragOffset / step}
         {@const magnitude = Math.abs(distance)}
-        <article class="journey-card" class:blue-response={slide.kind === 'response'} class:recovery-response={slide.kind === 'response' && slide.item.chapter === 'recupera'} class:bridge={slide.kind !== 'response'} class:first-bridge={slide.kind === 'bridge1'} class:final={slide.kind === 'final'} class:central={index === current} aria-hidden={index !== current} style:--chapter-color={slide.kind === 'response' ? chapterColors[testimonialChapters.indexOf(slide.item.chapter)] : '#233f4e'} style:--distance={distance} style:--scale={magnitude <= 1 ? 1 - .14 * magnitude : Math.max(.74, .86 - .12 * (magnitude - 1))} style:--blur={`${Math.min(5, magnitude * 2.5)}px`} style:--opacity={magnitude <= 1 ? 1 - .4 * magnitude : Math.max(0, .6 - .32 * (magnitude - 1))} style:z-index={Math.round(100 - magnitude * 10)} style:visibility={magnitude > 2.2 ? 'hidden' : 'visible'}>
+        <article class="journey-card" class:blue-response={slide.kind === 'response'} class:recovery-response={slide.kind === 'response' && slide.item.chapter === 'recupera'} class:support-response={slide.kind === 'response' && slide.item.chapter === 'acompanamos'} class:bridge={slide.kind !== 'response'} class:first-bridge={slide.kind === 'bridge1'} class:final={slide.kind === 'final'} class:central={index === current} aria-hidden={index !== current} style:--chapter-color={slide.kind === 'response' ? chapterColors[testimonialChapters.indexOf(slide.item.chapter)] : '#233f4e'} style:--distance={distance} style:--scale={magnitude <= 1 ? 1 - .14 * magnitude : Math.max(.74, .86 - .12 * (magnitude - 1))} style:--blur={`${Math.min(5, magnitude * 2.5)}px`} style:--opacity={magnitude <= 1 ? 1 - .4 * magnitude : Math.max(0, .6 - .32 * (magnitude - 1))} style:z-index={Math.round(100 - magnitude * 10)} style:visibility={magnitude > 2.2 ? 'hidden' : 'visible'}>
           {#if slide.kind === 'response'}
             {@const parts = phraseParts(slide.item, mobile)}
             <blockquote class="key-phrase"><button class="quote-open" type="button" tabindex={index === current ? 0 : -1} aria-label={`${copy.expand}: ${phrase(slide.item)}`} aria-haspopup="dialog" on:click={() => { enlarged = slide.item; }}>“{parts[0]}<span class:marked={index === current && markerActive && sectionVisible}>{parts[1]}</span>{parts[2]}”</button></blockquote>
             {#if slide.item.initial}<span class="patient-initial">{slide.item.initial}</span>{/if}
-            <div class="capture-group" class:hint-running={index === current && markerActive && sectionVisible}><button class="capture-action" type="button" tabindex={index === current ? 0 : -1} aria-label={copy.expand} aria-haspopup="dialog" on:click={() => { enlarged = slide.item; }}>
+            <div class="capture-group" class:hint-running={index === current && sectionVisible}><button class="capture-action" type="button" tabindex={index === current ? 0 : -1} aria-label={copy.expand} aria-haspopup="dialog" on:click={() => { enlarged = slide.item; }}>
               <span class="capture-window">
                 {#if magnitude <= 2.2}
                   {@const band = responsePreview(slide.item)}
@@ -323,6 +323,10 @@
   .blue-response .key-phrase span { background-image: linear-gradient(#233f4e, #233f4e); }
   .recovery-response .key-phrase span { background-image: linear-gradient(#102c3b, #102c3b); }
   .recovery-response .magnify { background: #102c3b; }
+  .support-response :is(.key-phrase, .patient-initial, .capture-hint) { color: #102c3b; }
+  .support-response :is(.quote-open, .patient-initial, .capture-hint) { text-shadow: none; }
+  .support-response .key-phrase { font-weight: 500; }
+  .support-response .key-phrase span { background-image: linear-gradient(#edf8fa, #edf8fa); }
   .blue-response button:focus-visible { outline-color: #f8f4f0; }
   @media (hover: hover) and (pointer: fine) {
     .central.blue-response:is(:hover, :focus-within) .capture-hint { opacity: 1; transform: translateY(0); }
@@ -380,7 +384,7 @@
     .journey-navigation { margin-top: 20px; }
     .journey-navigation.response-active { margin-top: 15px; }
     .hint-desktop { display: none; } .hint-mobile { display: inline; }
-    .hint-running .magnify, .hint-running .capture-hint { animation: mobile-capture-prompt 350ms var(--ease-calma) 2600ms both; }
+    .hint-running .magnify, .hint-running .capture-hint { animation: mobile-capture-prompt 350ms var(--ease-calma) 650ms both; }
     .proof-ctas { width: 300px; max-width: 100%; padding: 0; margin: 2rem auto 0; flex-direction: column; }
     .proof-ctas :global(.primary-cta), :global(.secondary-cta) { width: 100%; }
   }
