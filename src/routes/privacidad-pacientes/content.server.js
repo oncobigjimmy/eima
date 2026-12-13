@@ -79,7 +79,7 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>11. Actualizaciones de esta política</h2>
     <p>Podremos actualizar esta política para adaptarla a cambios normativos, tecnológicos o relacionados con nuestros servicios.</p>
-    <p><strong>Última actualización:</strong> <time datetime="2026-12-05">5 de diciembre de 2026</time>.</p>
+    <p><strong>Última actualización:</strong> <time datetime="2026-12-13">13 de diciembre de 2026</time>.</p>
   </article>`;
 
 export const patientPrivacyCaHtml = `<article lang="ca" data-water-page-tone="mist" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
@@ -158,7 +158,7 @@ export const patientPrivacyCaHtml = `<article lang="ca" data-water-page-tone="mi
 
     <h2>11. Actualitzacions d’aquesta política</h2>
     <p>Podrem actualitzar aquesta política per adaptar-la a canvis normatius, tecnològics o relacionats amb els nostres serveis.</p>
-    <p><strong>Darrera actualització:</strong> <time datetime="2026-12-05">5 de desembre de 2026</time>.</p>
+    <p><strong>Darrera actualització:</strong> <time datetime="2026-12-13">13 de desembre de 2026</time>.</p>
   </article>`;
 
 export const patientPrivacyEnHtml = `<article lang="en" data-water-page-tone="mist" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
@@ -237,5 +237,5 @@ export const patientPrivacyEnHtml = `<article lang="en" data-water-page-tone="mi
 
     <h2>11. Updates to this policy</h2>
     <p>We may update this policy to reflect regulatory or technological changes, or changes to our services.</p>
-    <p><strong>Last updated:</strong> <time datetime="2026-12-05">5 December 2026</time>.</p>
+    <p><strong>Last updated:</strong> <time datetime="2026-12-13">13 December 2026</time>.</p>
   </article>`;
