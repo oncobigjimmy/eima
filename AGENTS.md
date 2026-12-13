@@ -28,3 +28,12 @@ Estamos migrando EIMA Fisioterapia a **EIMA SALUT**. Leer antes de trabajar:
 - Aplicar los cambios de contenido y diseño a castellano (ES), catalán/mallorquín (CAT) e inglés (EN) antes de publicar, salvo que el usuario limite expresamente el cambio a un idioma.
 - No esperar una petición adicional para actualizar las traducciones. Conservar el significado, las negritas, cursivas, resaltados y variantes móviles en los tres idiomas; adaptar los saltos al texto de cada idioma.
 - Antes de subir a Hostinger, comprobar las tres versiones en escritorio y móvil y verificar que ninguna sigue mostrando textos anteriores.
+
+## Decisiones de contenido
+
+- El precio no aparece en la web. Se dice en la llamada.
+- Testimonios: reales, con permiso, sin nombres ni caras. Solo la inicial.
+- No hay página para oncólogos. La web solo tiene que transmitir confianza.
+- Sin rediseños completos: los cambios visuales son puntuales y los aprueba Jaume.
+- Ningún texto distingue información solo por el color (Jaume es daltónico).
+- No promete curación ni resultados, ni usa el miedo o la presión.
