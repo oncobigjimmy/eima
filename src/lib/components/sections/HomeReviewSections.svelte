@@ -96,7 +96,7 @@
 
 <dialog class="video-notice" bind:this={videoNotice} use:noticeLifecycle on:close={restoreNoticeScroll} aria-labelledby="video-notice-title" aria-describedby="video-notice-description">
   <button class="video-notice-close" type="button" aria-label={noticeCopy.close} on:click={() => videoNotice.close()}>×</button>
-  <div id="video-notice-title">{noticeCopy.title.slice(0, noticeCopy.title.lastIndexOf(pageLanguage === 'en' ? 'the video' : 'el vídeo'))}<span class="notice-video-accent">{pageLanguage === 'en' ? 'the video' : 'el vídeo'}</span></div>
+  <div id="video-notice-title">{noticeCopy.title.slice(0, noticeCopy.title.lastIndexOf(pageLanguage === 'en' ? 'the video' : 'el vídeo'))}<br class="notice-mobile-break" /><span class="notice-video-accent">{pageLanguage === 'en' ? 'the video' : 'el vídeo'}</span></div>
   <p id="video-notice-description">{#if pageLanguage === 'es'}En unos días volveremos a subir el vídeo<br class="notice-mobile-break" /> debido a<br class="notice-desktop-break" /> problemas técnicos.<br class="notice-mobile-break" /> Disculpa las molestias.{:else}{noticeCopy.body}{/if}</p>
   <PrimaryCta href={getRoutePath('program', pageLanguage) + '#' + getProgramStepsHash(pageLanguage)} label={noticeCopy.cta} />
 </dialog>
