@@ -14,10 +14,9 @@ const contactCopy = {
       titleLineOne: '¿Listo/a para',
       titleHighlight: 'tomar las riendas',
       titleLineThree: 'de tu salud?',
-      introPrefix: 'Si tienes dudas, escríbenos o llámanos',
-      introStrong: 'totalmente gratuita.',
-      introConnector: 'de forma',
-      casePrefix: 'Cuéntanos tu caso y te diremos',
+      introPrefix: 'Si tienes dudas, escríbenos o llámanos.',
+      introStrong: 'Es gratis.',
+      casePrefix: 'Cuéntanos tu caso y te diremos con',
       caseStrong: 'total honestidad',
       caseSuffix: 'si podemos ayudarte.'
     }
@@ -35,9 +34,8 @@ const contactCopy = {
       titleLineOne: 'Preparat/ada per',
       titleHighlight: 'agafar les regnes',
       titleLineThree: 'de la teva salut?',
-      introPrefix: 'Si tens dubtes, escriu-nos o telefona’ns',
-      introStrong: 'totalment gratuïta.',
-      introConnector: 'de manera',
+      introPrefix: 'Si tens dubtes, escriu-nos o telefona’ns.',
+      introStrong: 'És de franc.',
       casePrefix: 'Explica’ns el teu cas i et direm amb',
       caseStrong: 'total honestedat',
       caseSuffix: 'si et podem ajudar.'
@@ -56,12 +54,11 @@ const contactCopy = {
       titleLineOne: 'Ready to',
       titleHighlight: 'take control',
       titleLineThree: 'of your health?',
-      introPrefix: 'If you have any questions, write to us or call us',
-      introStrong: 'completely free of charge.',
-      introConnector: '',
-      casePrefix: 'Tell us what’s going on and we’ll be',
-      caseStrong: 'honest',
-      caseSuffix: 'about whether we can help.'
+      introPrefix: 'If you have any questions, write to us or call us.',
+      introStrong: 'It’s free.',
+      casePrefix: 'Tell us about your situation and we’ll tell you with',
+      caseStrong: 'complete honesty',
+      caseSuffix: 'whether we can help.'
     }
   }
 } as const;

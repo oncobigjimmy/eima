@@ -143,9 +143,9 @@ const esProgram = {
         q: '¿Es <strong>seguro hacer ejercicio</strong> durante los tratamientos del cáncer?',
         a: [
           'En la mayoría de casos, <strong>sí.</strong> Hacer ejercicio durante el tratamiento oncológico puede ser seguro cuando está <strong>adaptado</strong> a tu situación, tus síntomas y el momento de tu tratamiento.',
-          'Por eso en Empenta no trabajamos con pautas genéricas. Primero <strong>valoramos tu caso</strong>, entendemos cómo estás y <strong>ajustamos el ejercicio a ti, no tú al ejercicio.</strong>',
-          'La idea no es exigirte más porque sí, sino ayudarte a <strong>moverte con criterio y seguridad, para que el ejercicio sume</strong> dentro del proceso en lugar de convertirse en una carga más.',
-          'Si esta es una de las dudas que te frena, podemos orientarte antes de empezar.'
+          'Por eso en nuestro programa Empenta no trabajamos con pautas genéricas. Primero <strong>valoramos tu caso</strong>, entendemos cómo estás y <strong>ajustamos el ejercicio a ti, no tú al ejercicio.</strong>',
+          'No te vamos a exigir de más porque sí. Nuestro objetivo es ayudarte a <strong>moverte con criterio y seguridad, para que el ejercicio sume</strong> dentro del proceso en lugar de convertirse en una carga más.',
+          'Si esta es una de las dudas que te frenan, podemos orientarte antes de empezar.'
         ],
         cta: 'Cuéntanos tu caso',
         icon: icons.shield
@@ -164,21 +164,21 @@ const esProgram = {
       {
         q: '¿Necesito la <strong>derivación de mi oncólogo</strong> para empezar este programa de ejercicio?',
         a: [
-          'No es necesario. Lo importante no es que tu oncólogo conozca el nombre del programa, sino que el ejercicio esté bien adaptado a tu situación clínica real.',
+          'No es necesario. Aquí lo importante no es que tu oncólogo conozca nuestro programa, sino que el ejercicio esté bien adaptado a tu situación clínica real y se ajuste a tu día a día.',
           'En la valoración inicial <strong>revisamos la información médica</strong> que tengas disponible: informes, analíticas, PET-TAC, electrocardiogramas, pruebas recientes, medicación e indicaciones específicas de tu equipo médico.',
-          'Empenta no va por libre. Cuando sea necesario y posible, y siempre con tu autorización, <strong>podemos coordinarnos con tu oncólogo/a para compartir tu evolución</strong> y ajustar mejor el plan según el momento del tratamiento: quimioterapia, inmunoterapia, radioterapia o cirugía.',
+          'Además, cuando sea necesario y posible, y siempre con tu autorización, <strong>podemos coordinarnos con tu oncólogo/a para compartir tu evolución</strong> y ajustar mejor el plan según el momento del tratamiento: quimioterapia, inmunoterapia, radioterapia o cirugía.',
           'La idea es formar un pequeño <strong>equipo alrededor de ti</strong>: que oncología tenga información útil sobre tu evolución y que nosotros podamos adaptar el ejercicio a lo que esté ocurriendo en tu tratamiento.',
-          'Si quieres que revisemos tu situación antes de empezar, puedes verlo {{reviewLink}}.'
+          'Si quieres que revisemos tu situación antes de empezar, puedes escribirnos {{reviewLink}}.'
         ],
         icon: icons.clipboard
       },
       {
         q: '¿El ejercicio físico <strong>sustituye al tratamiento médico</strong> contra el cáncer?',
         a: [
-          'No. Empenta no sustituye a la oncología ni a la medicación, la quimioterapia, la radioterapia, la cirugía, la inmunoterapia ni ningún tratamiento indicado por tu equipo médico.',
-          'No es elegir entre tratamiento médico o ejercicio. Es <strong>unir fuerzas contra el cáncer.</strong>',
+          'No. Nuestro programa no sustituye a la oncología ni a la medicación, la quimioterapia, la radioterapia, la cirugía, la inmunoterapia ni ningún tratamiento indicado por tu equipo médico.',
+          'No tienes que elegir entre el tratamiento médico o hacer ejercicio. <strong>Puedes hacer las dos cosas a la vez</strong>, porque cada una tiene su papel.',
           'El tratamiento oncológico se dirige contra la enfermedad. El ejercicio adaptado busca <strong>ayudarte a cuidar el resto</strong>: tus músculos, tu energía, tu movilidad, tu sistema inmune, tu metabolismo, tu tolerancia al esfuerzo y tu autonomía.',
-          'La idea es <strong>crear sinergia.</strong> Que el tratamiento médico haga su parte contra el cáncer y que el ejercicio —junto con otros pilares como la nutrición, el descanso, la gestión emocional y la reducción de tóxicos— ayude a que tu cuerpo llegue al proceso en las mejores condiciones posibles dentro de tu situación.',
+          'La idea es <strong>crear sinergia</strong>, es decir, que el tratamiento médico haga su parte contra el cáncer y que el ejercicio —junto con otros pilares como la nutrición, el descanso y la gestión emocional— ayude a que tu cuerpo llegue al proceso en las mejores condiciones posibles dentro de tu situación.',
           'Si quieres saber cómo podríamos ayudarte sin interferir con tu tratamiento, puedes escribirnos {{writeLink}}.'
         ],
         icon: icons.stethoscope
@@ -188,7 +188,7 @@ const esProgram = {
         a: [
           '<strong>La valoración inicial</strong> la hacemos <strong>de forma presencial</strong> en tu casa, para conocerte bien antes de pautar ejercicio. En esa primera visita revisamos tu situación, tus síntomas, tus limitaciones, el momento del proceso oncológico y tu punto de partida físico.',
           'Después, el <strong>seguimiento del programa</strong> es principalmente <strong>online</strong>. Esto nos permite ajustar mejor el ejercicio a tu energía, síntomas y horarios, sin añadir más desplazamientos innecesarios.',
-          'Mucha gente piensa que online significa distante. En Empenta lo usamos justo para lo contrario: para poder estar más pendientes de <strong>cómo evolucionas entre una visita y otra.</strong>',
+          'Mucha gente piensa que online significa distante. En nuestro programa Empenta lo usamos justo para lo contrario: para poder estar más pendientes de <strong>cómo evolucionas entre una visita y otra.</strong>',
           'Antes de empezar, te explicamos cómo sería el proceso en tu caso.'
         ],
         cta: 'Cuéntanos tu caso',
@@ -200,8 +200,8 @@ const esProgram = {
           '<strong>No estarás solo/a.</strong> Durante el proceso tendrás acompañamiento para resolver dudas, ajustar el ejercicio y revisar cómo vas evolucionando.',
           'Si no sabes si estás haciendo bien un ejercicio, si una semana tienes más fatiga, si aparece algún dolor o si algo te preocupa, <strong>no tienes que quedarte con la duda.</strong>',
           'Y si la tecnología no se te da bien, tampoco pasa nada. Te lo explicamos <strong>paso a paso</strong> y usamos <strong>herramientas sencillas.</strong> No necesitas dominar ninguna aplicación para poder empezar. Y si al principio necesitas que te ayude un familiar, puede participar sin ningún problema.',
-          'La parte online no está pensada para complicarte la vida, sino para <strong>acompañarte mejor sin obligarte a desplazarte más.</strong>',
-          'Si esto es una de las cosas que te frena, lo vemos contigo desde el principio.'
+          'La parte online no está pensada para complicarte aún más la vida, sino para poder <strong>acompañarte mejor sin obligarte a desplazarte más.</strong>',
+          'Si esta es una de las cosas que te frenan, lo vemos contigo desde el principio para ponértelo lo más fácil posible.'
         ],
         cta: 'Cuéntanos tu caso',
         icon: icons.chat
@@ -225,7 +225,7 @@ const esProgram = {
         a: [
           'En general, si tu situación lo permite, suele tener más sentido <strong>empezar poco a poco durante el tratamiento oncológico</strong> que esperar al momento perfecto.',
           'Muchas veces ese momento perfecto tarda mucho en llegar. Y mientras tanto, pueden pasar semanas o meses en los que podrías haber empezado a moverte, aunque fuera poco, para conservar mejor tu <strong>fuerza, movilidad, energía y autonomía.</strong>',
-          'No se trata de empezar fuerte, sino de empezar con <strong>una dosis adaptada a ti.</strong> En algunas situaciones puede ser necesario esperar, modificar el ejercicio o consultar previamente con tu equipo médico. Por eso valoramos tu caso y decidimos qué tiene sentido para ti.',
+          'Siempre empezamos conservadores, con <strong>una dosis adaptada a ti.</strong> En algunas situaciones puede ser necesario esperar, modificar el ejercicio o consultar previamente con tu equipo médico. Por eso valoramos tu caso y decidimos qué tiene sentido para ti.',
           'Si no sabes si es buen momento para empezar, puedes preguntarnos {{askLink}}.'
         ],
         icon: icons.hourglass
@@ -233,8 +233,8 @@ const esProgram = {
       {
         q: '¿Qué pasa si <strong>nunca he hecho ejercicio</strong> y me diagnostican cáncer?',
         a: [
-          'No pasa nada. Empenta también está pensado para personas que <strong>nunca han hecho ejercicio</strong> o que llevan mucho tiempo sin moverse.',
-          'Muchas veces el problema no es la falta de ganas, sino no saber <strong>qué hacer, cuánto hacer o cómo empezar sin miedo.</strong> Y cuando todo parece demasiado confuso, es fácil bloquearse y acabar sin hacer nada.',
+          'No pasa nada. Nuestro programa Empenta también está pensado para personas que <strong>nunca han hecho ejercicio</strong> o que llevan mucho tiempo sin moverse.',
+          'A muchas personas les sobran las ganas y les falta saber <strong>qué hacer, cuánto hacer o cómo empezar sin miedo.</strong> Y cuando todo parece demasiado confuso, es fácil bloquearse y acabar sin hacer nada.',
           'Por eso no buscamos que lo hagas perfecto desde el primer día. Primero entendemos tu punto de partida, te explicamos cómo funciona todo y empezamos con una <strong>dosis asumible para ti.</strong>',
           'Si partes de cero, puedes contarnos tu caso {{caseLink}} y vemos si este programa encaja contigo.'
         ],
@@ -246,7 +246,7 @@ const esProgram = {
           'Si una semana te encuentras peor, <strong>nos avisas y ajustamos el plan.</strong> No tienes que esperar a la siguiente cita para saber qué hacer, qué reducir o qué evitar.',
           'Durante el tratamiento hay semanas mejores y semanas más difíciles. Por eso el ejercicio <strong>no puede ser rígido.</strong>',
           'Si tienes más fatiga, dolor, mal descanso, efectos secundarios o menos energía, bajamos la carga, modificamos los ejercicios o cambiamos el objetivo de esa semana. Ya <strong>volveremos a progresar cuando tu cuerpo esté preparado.</strong>',
-          'La idea no es que tú encajes en una rutina cerrada, sino que <strong>el plan encaje contigo.</strong> Nuestro objetivo es que puedas seguir avanzando sin sentir que estás fallando cada vez que tienes una semana complicada.'
+          'La idea no es que tú encajes en una rutina cerrada, sino que <strong>el plan encaje contigo.</strong> Nuestro objetivo es que puedas seguir avanzando sin sentir que estás fallando cada vez que tienes una semana complicada. Así que no te preocupes, iremos ajustando el plan a cómo estés cada semana.'
         ],
         cta: 'Cuéntanos tu caso',
         icon: icons.refresh
@@ -375,10 +375,10 @@ const caProgram = {
       {
         q: 'És segur <strong>fer exercici</strong> durant els tractaments del càncer?',
         a: [
-          'En la majoria de casos, <strong>sí.</strong> Fer exercici durant el tractament oncològic pot ser segur quan està <strong>adaptat</strong> a la teva situació, als teus símptomes i al moment del teu tractament.',
-          'Per això a Empenta no treballam amb pautes genèriques. Primer <strong>valoram el teu cas</strong>, entenem com estàs i <strong>ajustam l’exercici a tu, no tu a l’exercici.</strong>',
-          'La idea no és exigir-te més perquè sí, sinó ajudar-te a <strong>moure’t amb criteri i seguretat, perquè l’exercici sumi</strong> dins el procés en lloc de convertir-se en una càrrega més.',
-          'Si aquest és un dels dubtes que et frena, podem orientar-te abans de començar.'
+          'En la majoria de casos, <strong>sí.</strong> Fer exercici durant el tractament oncològic pot ser segur quan està <strong>adaptat</strong> a la teva situació, als teus símptomes i al moment del tractament.',
+          'Per això, amb el nostre programa Empenta no treballam amb pautes genèriques. Primer <strong>valoram el teu cas</strong>, entenem com estàs i <strong>ajustam l’exercici a tu, no tu a l’exercici.</strong>',
+          'No t’exigirem més del compte perquè sí. El nostre objectiu és ajudar-te a <strong>moure’t amb criteri i seguretat, perquè l’exercici sumi</strong> dins el procés en lloc de convertir-se en una càrrega més.',
+          'Si aquest és un dels dubtes que et frenen, et podem orientar abans de començar.'
         ],
         cta: 'Vull saber si això encaixa amb mi',
         icon: icons.shield
@@ -397,22 +397,22 @@ const caProgram = {
       {
         q: 'Necessit la <strong>derivació del meu oncòleg</strong> per començar aquest programa d’exercici?',
         a: [
-          'No és necessari. L’important no és que el teu oncòleg conegui el nom del programa, sinó que l’exercici estigui ben adaptat a la teva situació clínica real.',
+          'No és necessari. Aquí el que importa no és que el teu oncòleg conegui el nostre programa, sinó que l’exercici estigui ben adaptat a la teva situació clínica real i s’ajusti al teu dia a dia.',
           'A la valoració inicial <strong>revisam la informació mèdica</strong> que tenguis disponible: informes, analítiques, PET-TAC, electrocardiogrames, proves recents, medicació i indicacions específiques del teu equip mèdic.',
-          'Empenta no va per lliure. Quan sigui necessari i possible, i sempre amb la teva autorització, <strong>podem coordinar-nos amb el teu oncòleg/òloga per compartir la teva evolució</strong> i ajustar millor el pla segons el moment del tractament: quimioteràpia, immunoteràpia, radioteràpia o cirurgia.',
-          'La idea és formar un petit <strong>equip al teu voltant</strong>: que oncologia tengui informació útil sobre la teva evolució i que nosaltres puguem adaptar l’exercici al que estigui passant en el teu tractament.',
-          'Si vols que revisem la teva situació abans de començar, ho pots veure {{reviewLink}}.'
+          'A més, quan sigui necessari i possible, i sempre amb la teva autorització, <strong>ens podem coordinar amb el teu oncòleg o oncòloga per compartir la teva evolució</strong> i ajustar millor el pla segons el moment del tractament: quimioteràpia, immunoteràpia, radioteràpia o cirurgia.',
+          'La idea és formar un petit <strong>equip al teu voltant</strong>: que oncologia tengui informació útil sobre la teva evolució i que noltros puguem adaptar l’exercici al que passi durant el teu tractament.',
+          'Si vols que revisem la teva situació abans de començar, ens pots escriure {{reviewLink}}.'
         ],
         icon: icons.clipboard
       },
       {
         q: 'L’exercici físic <strong>substitueix el tractament mèdic</strong> contra el càncer?',
         a: [
-          'No. Empenta no substitueix l’oncologia ni la medicació, la quimioteràpia, la radioteràpia, la cirurgia, la immunoteràpia ni cap tractament indicat pel teu equip mèdic.',
-          'No es tracta d’escollir entre tractament mèdic o exercici. Es tracta d’<strong>unir forces contra el càncer.</strong>',
-          'El tractament oncològic es dirigeix contra la malaltia. L’exercici adaptat cerca <strong>ajudar-te a cuidar la resta</strong>: els teus músculs, la teva energia, la teva mobilitat, el teu sistema immune, el teu metabolisme, la teva tolerància a l’esforç i la teva autonomia.',
-          'La idea és <strong>crear sinergia.</strong> Que el tractament mèdic faci la seva part contra el càncer i que l’exercici —juntament amb altres pilars com la nutrició, el descans, la gestió emocional i la reducció de tòxics— ajudi que el teu cos arribi al procés en les millors condicions possibles dins la teva situació.',
-          'Si vols saber com et podríem ajudar sense interferir amb el teu tractament, ens pots escriure {{writeLink}}.'
+          'No. El nostre programa no substitueix l’oncologia ni la medicació, la quimioteràpia, la radioteràpia, la cirurgia, la immunoteràpia ni cap tractament indicat pel teu equip mèdic.',
+          'No has de triar entre el tractament mèdic i fer exercici. <strong>Pots fer totes dues coses alhora</strong>, perquè cadascuna té el seu paper.',
+          'El tractament oncològic actua contra la malaltia. L’exercici adaptat cerca <strong>ajudar-te a cuidar la resta</strong>: els músculs, l’energia, la mobilitat, el sistema immunitari, el metabolisme, la tolerància a l’esforç i l’autonomia.',
+          'La idea és <strong>crear sinergia</strong>, és a dir, que el tractament mèdic faci la seva part contra el càncer i que l’exercici —juntament amb altres pilars com la nutrició, el descans i la gestió emocional— ajudi el teu cos a afrontar el procés en les millors condicions possibles dins la teva situació.',
+          'Si vols saber com et podríem ajudar sense interferir en el teu tractament, ens pots escriure {{writeLink}}.'
         ],
         icon: icons.stethoscope
       },
@@ -421,7 +421,7 @@ const caProgram = {
         a: [
           '<strong>La valoració inicial</strong> la feim <strong>de manera presencial</strong> a ca teva, per conèixer-te bé abans de pautar exercici. En aquesta primera visita revisam la teva situació, els teus símptomes, les teves limitacions, el moment del procés oncològic i el teu punt de partida físic.',
           'Després, el <strong>seguiment del programa</strong> és principalment <strong>online</strong>. Això ens permet ajustar millor l’exercici a la teva energia, als teus símptomes i als teus horaris, sense afegir més desplaçaments innecessaris.',
-          'Molta gent pensa que online significa distant. A Empenta ho usam just per al contrari: per poder estar més pendents de <strong>com evoluciones entre una visita i una altra.</strong>',
+          'Molta gent pensa que online significa distant. Amb el nostre programa Empenta ho usam just per al contrari: per poder estar més pendents de <strong>com evoluciones entre una visita i una altra.</strong>',
           'Abans de començar, t’explicam com seria el procés en el teu cas.'
         ],
         cta: 'Vull que m’expliqueu el procés',
@@ -430,11 +430,11 @@ const caProgram = {
       {
         q: 'I si tenc <strong>dubtes</strong> o no se’m dona bé la <strong>tecnologia?</strong>',
         a: [
-          '<strong>No estaràs sol/a.</strong> Durant el procés tendràs acompanyament per resoldre dubtes, ajustar l’exercici i revisar com vas evolucionant.',
-          'Si no saps si estàs fent bé un exercici, si una setmana tens més fatiga, si apareix algun dolor o si alguna cosa et preocupa, <strong>no t’has de quedar amb el dubte.</strong>',
-          'I si la tecnologia no se’t dona bé, tampoc passa res. T’ho explicam <strong>pas a pas</strong> i usam <strong>eines senzilles.</strong> No necessites dominar cap aplicació per poder començar. I si al principi necessites que t’ajudi un familiar, pot participar sense cap problema.',
-          'La part online no està pensada per complicar-te la vida, sinó per <strong>acompanyar-te millor sense obligar-te a desplaçar-te més.</strong>',
-          'Si aquesta és una de les coses que et frena, ho veim amb tu des del principi.'
+          '<strong>No estaràs tot sol o tota sola.</strong> Durant el procés t’acompanyarem per resoldre dubtes, ajustar l’exercici i revisar com vas evolucionant.',
+          'Si no saps si fas bé un exercici, si una setmana tens més fatiga, si apareix qualque dolor o si hi ha res que et preocupa, <strong>no t’has de quedar amb el dubte.</strong>',
+          'I si la tecnologia no se’t dona bé, tampoc passa res. T’ho explicam <strong>passa a passa</strong> i usam <strong>eines senzilles.</strong> No has de dominar cap aplicació per començar. I si al principi necessites que t’ajudi un familiar, pot participar sense cap problema.',
+          'La part en línia no està pensada per complicar-te encara més la vida, sinó per poder <strong>acompanyar-te millor sense obligar-te a fer més desplaçaments.</strong>',
+          'Si aquesta és una de les coses que et frenen, ho miram amb tu des del principi per posar-t’ho tan fàcil com puguem.'
         ],
         cta: 'Vull resoldre els meus dubtes',
         icon: icons.chat
@@ -456,18 +456,18 @@ const caProgram = {
         q: '<strong>Quan he de començar a fer exercici:</strong> durant o després del tractament del càncer?',
         a: [
           'En general, si la teva situació ho permet, sol tenir més sentit <strong>començar a poc a poc durant el tractament oncològic</strong> que esperar el moment perfecte.',
-          'Moltes vegades aquest moment perfecte tarda molt a arribar. I, mentrestant, poden passar setmanes o mesos en què podries haver començat a moure’t, encara que fos poc, per conservar millor la teva <strong>força, mobilitat, energia i autonomia.</strong>',
-          'No es tracta de començar fort, sinó de començar amb <strong>una dosi adaptada a tu.</strong> Esperar només tendria sentit si hi ha una limitació concreta o una situació clínica que obligui a modificar el pla. Per això primer valoram el teu cas i, a partir d’aquí, decidim què té sentit per a tu.',
-          'Si no saps si és bon moment per començar, ens pots demanar orientació {{askLink}}.'
+          'Moltes vegades aquest moment perfecte tarda molt a arribar. I mentrestant poden passar setmanes o mesos en què ja t’hauries pogut començar a moure, encara que fos poc, per conservar millor la <strong>força, la mobilitat, l’energia i l’autonomia.</strong>',
+          'Sempre començam amb prudència, amb <strong>una dosi adaptada a tu.</strong> <strong>En algunes situacions pot ser necessari esperar, modificar l’exercici o consultar abans amb el teu equip mèdic. Per això valoram el teu cas i decidim què té sentit per a tu.</strong>',
+          'Si no saps si és un bon moment per començar, ens ho pots demanar {{askLink}}.'
         ],
         icon: icons.hourglass
       },
       {
         q: 'Què passa si <strong>mai he fet exercici</strong> i em diagnostiquen càncer?',
         a: [
-          'No passa res. Empenta també està pensat per a persones que <strong>mai han fet exercici</strong> o que fa molt de temps que no es mouen.',
-          'Moltes vegades el problema no és la falta de ganes, sinó no saber <strong>què fer, quant fer o com començar sense por.</strong> I quan tot sembla massa confús, és fàcil bloquejar-se i acabar sense fer res.',
-          'Per això no cercam que ho facis perfecte des del primer dia. Primer entenem el teu punt de partida, t’explicam com funciona tot i començam amb <strong>una dosi assumible per a tu.</strong>',
+          'No passa res. El nostre programa Empenta també està pensat per a persones que <strong>mai han fet exercici</strong> o que fa molt de temps que no es mouen.',
+          'A moltes persones els sobren les ganes i els falta saber <strong>què fer, quant fer o com començar sense por.</strong> I quan tot sembla massa confús, és fàcil bloquejar-se i acabar sense fer res.',
+          'Per això no cercam que ho facis perfecte des del primer dia. Primer entenem el teu punt de partida, t’explicam com funciona tot i començam amb una <strong>dosi assumible per a tu.</strong>',
           'Si parteixes de zero, ens pots contar el teu cas {{caseLink}} i veim si aquest programa encaixa amb tu.'
         ],
         icon: icons.steps
@@ -478,7 +478,7 @@ const caProgram = {
           'Si una setmana et trobes pitjor, <strong>ens avises i ajustam el pla.</strong> No has d’esperar a la següent cita per saber què fer, què reduir o què evitar.',
           'Durant el tractament hi ha setmanes millors i setmanes més difícils. Per això l’exercici <strong>no pot ser rígid.</strong>',
           'Si tens més fatiga, dolor, mal descans, efectes secundaris o menys energia, baixam la càrrega, modificam els exercicis o canviam l’objectiu d’aquella setmana. <strong>Ja tornarem a progressar quan el teu cos estigui preparat.</strong>',
-          'La idea no és que tu encaixis en una rutina tancada, sinó que <strong>el pla encaixi amb tu.</strong> El nostre objectiu és que puguis continuar avançant sense sentir que estàs fallant cada vegada que tens una setmana complicada.'
+          'La idea no és que tu encaixis en una rutina tancada, sinó que <strong>el pla encaixi amb tu.</strong> El nostre objectiu és que puguis continuar avançant sense sentir que estàs fallant cada vegada que tens una setmana complicada. Així que no et preocupis, anirem ajustant el pla a com et trobis cada setmana.'
         ],
         cta: 'Vull saber com seria el meu pla',
         icon: icons.refresh
@@ -608,10 +608,10 @@ const enProgram = {
       {
         q: 'Is it <strong>safe to exercise</strong> during cancer treatments?',
         a: [
-          'In most cases, <strong>yes.</strong> Exercising during cancer treatment can be safe when it is <strong>adapted</strong> to your situation, your symptoms and the stage of your treatment.',
-          'That’s why Empenta does not use generic exercise plans. First, we <strong>assess your situation</strong>, understand how you are and <strong>build the exercise around you.</strong>',
-          'The goal is not to push you harder for the sake of it, but to help you <strong>move with clarity and safety</strong>, so exercise supports the process instead of becoming another burden.',
-          'If this doubt is holding you back, we can guide you before you start.'
+          'In most cases, <strong>yes.</strong> Exercising during cancer treatment can be safe when it’s <strong>adapted</strong> to your situation, your symptoms and where you are in treatment.',
+          'That’s why we don’t use generic exercise plans in our Empenta programme. First, we <strong>assess your situation</strong>, get to know how you’re feeling and <strong>build the exercise around you.</strong>',
+          'We won’t push you harder for the sake of it. Our aim is to help you <strong>move safely and with guidance, so exercise supports you</strong> through treatment instead of becoming another burden.',
+          'If this is one of the things holding you back, we can guide you before you start.'
         ],
         cta: 'I want to know if this is right for me',
         icon: icons.shield
@@ -630,22 +630,22 @@ const enProgram = {
       {
         q: 'Do I need a <strong>referral from my oncologist</strong> to start this exercise programme?',
         a: [
-          'No. It is not necessary. What matters is not whether your oncologist knows Empenta, but whether the exercise is properly adapted to your real clinical situation.',
-          'In the initial assessment, <strong>we review the medical information</strong> you have available: reports, blood tests, PET-CT, electrocardiograms, recent tests, medication and specific instructions from your medical team.',
-          'Empenta does not work in isolation. When needed, and always with your permission, <strong>we can coordinate with your oncologist or medical team</strong> to share your progress and better adjust the plan according to the treatment stage: chemotherapy, immunotherapy, radiotherapy or surgery.',
-          'The idea is to build a small <strong>team around you</strong>: so oncology has useful information about your progress and we can adapt the exercise to what is happening in your treatment.',
-          'If you want us to review your situation before starting, you can do it {{reviewLink}}.'
+          'You don’t need a referral. What matters is whether the exercise is properly adapted to your clinical situation and fits into your day-to-day life, even if your oncologist hasn’t heard of our programme.',
+          'At the initial assessment, we <strong>review any medical information</strong> you have available, including reports, blood tests, PET-CT scans, ECGs, recent tests, medication and specific advice from your medical team.',
+          'When it’s needed and possible, and always with your permission, <strong>we can coordinate with your oncologist to share your progress</strong> and adjust the plan to where you are in treatment, whether that’s chemotherapy, immunotherapy, radiotherapy or surgery.',
+          'The idea is to build a small <strong>team around you</strong> so your oncology team has useful information on your progress and we can adapt your exercise to what’s happening with your treatment.',
+          'If you’d like us to review your situation before you start, you can write to us {{reviewLink}}.'
         ],
         icon: icons.clipboard
       },
       {
         q: 'Does physical exercise <strong>replace medical treatment</strong> for cancer?',
         a: [
-          'No. Empenta does not replace oncology or medication, chemotherapy, radiotherapy, surgery, immunotherapy or any treatment indicated by your medical team.',
-          'It is not about choosing between medical treatment or exercise. It is about <strong>joining forces against cancer.</strong>',
-          'Medical treatment targets the disease. Adapted exercise helps you <strong>take care of the rest</strong>: your muscles, your energy, your mobility, your immune system, your metabolism, your tolerance to effort and your autonomy.',
-          'The idea is to <strong>create synergy.</strong> Let medical treatment do its part against cancer while exercise - together with other pillars such as nutrition, rest, emotional management and reducing toxins - helps your body reach the process in the best possible condition within your situation.',
-          'If you want to know how we could help without interfering with your treatment, you can write to us {{writeLink}}.'
+          'No. Our programme does not replace oncology care, medication, chemotherapy, radiotherapy, surgery, immunotherapy or any treatment recommended by your medical team.',
+          'You don’t have to choose between medical treatment and exercise. <strong>You can do both at the same time</strong>, because each has its own role.',
+          'Cancer treatment targets the disease. Adapted exercise aims to <strong>help you look after the rest</strong>: your muscles, energy, mobility, immune system, metabolism, exercise tolerance and independence.',
+          'The idea is for the two to <strong>work together</strong>. Medical treatment does its part against cancer, while exercise, alongside nutrition, rest and emotional support, helps your body cope with the process as well as possible for your situation.',
+          'If you’d like to know how we could help without interfering with your treatment, you can write to us {{writeLink}}.'
         ],
         icon: icons.stethoscope
       },
@@ -654,7 +654,7 @@ const enProgram = {
         a: [
           '<strong>The initial assessment</strong> is done <strong>in person</strong> at your home, so we can get to know you well before prescribing exercise. In that first visit we review your situation, your symptoms, your limitations, the stage of the cancer process and your physical starting point.',
           'Afterwards, the <strong>programme follow-up</strong> is mainly <strong>online</strong>. This allows us to adjust your exercise around your energy, symptoms and schedule, without adding unnecessary travel.',
-          'Many people think online means distant. In Empenta, we use it for the opposite reason: to follow you more closely between visits.',
+          'Many people think online means distant. In our Empenta programme, we use it for the opposite reason: to follow you more closely between visits.',
           'Before starting, we explain what the process would look like in your case.'
         ],
         cta: 'Show me the process',
@@ -663,11 +663,11 @@ const enProgram = {
       {
         q: 'What if I have <strong>questions</strong> or I’m not confident with <strong>technology?</strong>',
         a: [
-          '<strong>You won’t be left on your own.</strong> During the process you will have support to resolve doubts, adjust the exercise and review how you are progressing.',
-          'If you’re unsure whether you’re doing an exercise correctly, if fatigue increases, if pain appears or if something worries you, <strong>you don’t have to keep it to yourself.</strong>',
-          'And if technology is not your thing, that’s completely fine. We explain it <strong>step by step</strong> and use <strong>simple tools.</strong> You don’t need to master any app to get started.',
-          'The online part is not designed to complicate your life, but to <strong>support you better without forcing you to travel more.</strong>',
-          'If this is holding you back, we’ll look at it with you from the beginning.'
+          '<strong>You won’t be on your own.</strong> We’ll be there throughout to answer questions, adjust your exercise and review how you’re getting on.',
+          'If you’re unsure whether you’re doing an exercise correctly, feel more tired one week, notice pain or have any concerns, <strong>you don’t have to figure it out on your own.</strong>',
+          'If technology isn’t your thing, that’s fine too. We’ll explain everything <strong>step by step</strong> and use <strong>simple tools.</strong> You don’t need to know your way around any app to get started. A family member is welcome to help if you need support at first.',
+          'The online part is there to <strong>make it easier for us to support you without asking you to travel more.</strong>',
+          'If this is one of the things holding you back, we’ll work through it with you from the start to make it as easy as possible.'
         ],
         cta: 'I want to resolve my doubts',
         icon: icons.chat
@@ -688,20 +688,20 @@ const enProgram = {
       {
         q: '<strong>When should I start exercising:</strong> during or after cancer treatment?',
         a: [
-          'In general, if your situation allows it, it usually makes more sense to <strong>start gradually during cancer treatment</strong> than to wait for the perfect moment.',
-          'That perfect moment often takes a long time to arrive.',
-          'It is not about starting hard, but about starting with <strong>a dose adapted to you.</strong> Waiting only makes sense if there is a specific clinical reason to adapt or delay the plan. That is why we first assess your case and, from there, decide what makes sense for you.',
-          'If you do not know whether it is a good time to start, you can ask us {{askLink}}.'
+          'In general, if your situation allows, it usually makes more sense to <strong>start gradually during cancer treatment</strong> than to wait for the perfect moment.',
+          'That perfect moment can take a long time to come. In the meantime, weeks or months can pass when you could have started moving, even a little, to help maintain your <strong>strength, mobility, energy and independence.</strong>',
+          'We always start cautiously, with <strong>an amount of exercise that’s right for you.</strong> <strong>In some situations, you may need to wait, modify exercise or consult your medical team beforehand. That is why we assess your case and decide what makes sense for you.</strong>',
+          'If you’re not sure whether now is a good time to start, you can ask us {{askLink}}.'
         ],
         icon: icons.hourglass
       },
       {
         q: 'What happens if I have <strong>never exercised</strong> and I am diagnosed with cancer?',
         a: [
-          'That’s completely fine. Empenta is also designed for people who <strong>have never exercised</strong> or have not moved much for a long time.',
-          'Often, the problem is not a lack of motivation, but not knowing <strong>what to do, how much to do or how to start without fear.</strong> When everything feels confusing, it is easy to freeze and end up doing nothing.',
-          'That is why we are not looking for perfection from day one. First we understand your starting point, explain how everything works and start with <strong>a dose that is manageable for you.</strong>',
-          'If you’re starting from zero, tell us what’s going on {{caseLink}} and we’ll see whether Empenta is right for you.'
+          'That’s completely fine. Our Empenta programme is also designed for people who <strong>have never exercised</strong> or haven’t been active for a long time.',
+          'Many people are keen to get started but aren’t sure <strong>what to do, how much to do or how to start without feeling afraid.</strong> When it all feels confusing, it’s easy to get stuck and end up doing nothing.',
+          'We don’t expect you to get it right on day one. First, we get to know your starting point, explain how everything works and start with <strong>an amount of exercise you can manage.</strong>',
+          'If you’re starting from scratch, you can tell us about your situation {{caseLink}} and we’ll see whether this programme is right for you.'
         ],
         icon: icons.steps
       },
@@ -711,7 +711,7 @@ const enProgram = {
           'If one week you feel worse, <strong>let us know and we’ll adjust the plan.</strong> You do not have to wait until the next appointment to know what to do, what to reduce or what to avoid.',
           'During treatment, some weeks are better and some are more difficult. That’s why exercise <strong>cannot be rigid.</strong>',
           "If you have more fatigue, pain, poor sleep, side effects or less energy, we lower the load, modify the exercises or change that week’s goal. <strong>We will progress again when your body is ready.</strong>",
-          'The idea is not for you to fit into a fixed routine, but for <strong>the plan to fit you.</strong> Our goal is to help you keep moving forward without feeling that you’ve failed every time you have a difficult week.'
+          'The idea is not for you to fit into a fixed routine, but for <strong>the plan to fit you.</strong> Our goal is to help you keep moving forward without feeling that you’ve failed every time you have a difficult week. We’ll adjust the plan to how you’re feeling each week, so there’s no need to worry.'
         ],
         cta: 'See what my plan could look like',
         icon: icons.refresh
@@ -752,7 +752,7 @@ export function getProgramCopy(language: Language) {
         ...faq,
         ...(faq.cta ? { cta: review.hero.cta } : {}),
         a: index === 6 ? [...faq.a.slice(0, 2), review.medicalNote, ...faq.a.slice(2)]
-          : index === 7 ? faq.a.map(paragraph => paragraph.replace(review.oldTiming, review.newTiming)) : faq.a
+          : faq.a
       }))
     },
     steps: {

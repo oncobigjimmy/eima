@@ -11,17 +11,17 @@
   const copy = {
     es: {
       tag: 'Las 3R de tu progreso',
-      payoff: ['Porque el objetivo no es «hacer ejercicio».', 'Es volver a esto:'],
+      payoff: ['Porque nuestro objetivo no es que «hagas ejercicio».', 'Es que vuelvas a esto:'],
       activities: ['Jugar con los nietos', 'Cocinar para los tuyos', 'Pasear al perro', 'Salir de excursión', 'Salir a cenar', 'Viajar', 'Bailar', 'Ir a pilates', 'Hacer yoga', 'Seguir trabajando', 'Cuidar el huerto', 'Pasear por la playa', 'Ir en bici', 'Jugar al pádel', 'Nadar', 'Jugar al golf']
     },
     ca: {
       tag: 'Les 3R del teu progrés',
-      payoff: ['Perquè l’objectiu no és «fer exercici».', 'És tornar a fer això:'],
+      payoff: ['Perquè el nostre objectiu no és que «facis exercici».', 'És que tornis a fer això:'],
       activities: ['Jugar amb els nets', 'Cuinar per als teus', 'Passejar el ca', 'Anar d’excursió', 'Sortir a sopar', 'Viatjar', 'Ballar', 'Anar a pilates', 'Fer ioga', 'Continuar fent feina', 'Cuidar l’hort', 'Passejar per la platja', 'Anar en bici', 'Jugar a pàdel', 'Nedar', 'Jugar a golf']
     },
     en: {
       tag: 'The 3 Rs of your progress',
-      payoff: ['Because the goal isn’t “to exercise”.', 'It’s to get back to this:'],
+      payoff: ['Because our goal isn’t for you to “exercise”.', 'It’s for you to get back to this:'],
       activities: ['Playing with your grandchildren', 'Cooking for your loved ones', 'Walking the dog', 'Going hiking', 'Going out for dinner', 'Travelling', 'Dancing', 'Going to Pilates', 'Doing yoga', 'Keeping up with work', 'Tending the garden', 'Walking on the beach', 'Cycling', 'Playing padel', 'Swimming', 'Playing golf']
     }
   };
