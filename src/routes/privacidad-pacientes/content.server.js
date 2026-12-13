@@ -64,8 +64,8 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>9. ¿Durante cuánto tiempo conservamos tus datos?</h2>
     <p>Cada periodo de servicio dura <strong>tres meses</strong>. Si decides no renovar, el servicio finaliza al término del periodo contratado.</p>
-    <p>Eliminamos todos tus datos personales al finalizar el seguimiento, cuando dejamos de estar en contacto.</p>
-    <p>La conservación de la documentación clínica está sujeta al <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">artículo 17 de la Ley 41/2002</a>, cuando resulte aplicable.</p>
+    <p>Al finalizar el seguimiento, eliminamos los datos que ya no necesitamos, salvo aquellos que debamos conservar por obligación legal.</p>
+    <p>Esto incluye la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">documentación clínica</a> cuando corresponda.</p>
 
     <h2>10. ¿Cuáles son tus derechos?</h2>
     <p>Puedes solicitar el <strong>acceso, rectificación, supresión, limitación, oposición o portabilidad</strong> de tus datos, cuando corresponda legalmente.</p>
@@ -79,7 +79,7 @@ export const patientPrivacyHtml = `<article lang="es" data-water-page-tone="mist
 
     <h2>11. Actualizaciones de esta política</h2>
     <p>Podremos actualizar esta política para adaptarla a cambios normativos, tecnológicos o relacionados con nuestros servicios.</p>
-    <p><strong>Última actualización:</strong> <time datetime="2026-12-05">5 de diciembre de 2026</time>.</p>
+    <p><strong>Última actualización:</strong> <time datetime="2026-12-13">13 de diciembre de 2026</time>.</p>
   </article>`;
 
 export const patientPrivacyCaHtml = `<article lang="ca" data-water-page-tone="mist" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
@@ -143,8 +143,8 @@ export const patientPrivacyCaHtml = `<article lang="ca" data-water-page-tone="mi
 
     <h2>9. Durant quant de temps conservam les teves dades?</h2>
     <p>Cada període de servei dura <strong>tres mesos</strong>. Si decideixes no renovar, el servei acaba al final del període contractat.</p>
-    <p>Eliminam totes les teves dades personals quan acaba el seguiment i deixam d’estar en contacte.</p>
-    <p>La conservació de la documentació clínica es regeix per l’<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">article 17 de la Llei 41/2002</a>, quan és aplicable.</p>
+    <p>Quan acaba el seguiment, eliminam les dades que ja no necessitam, llevat de les que hàgim de conservar per obligació legal.</p>
+    <p>Això inclou la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">documentació clínica</a> quan correspongui.</p>
 
     <h2>10. Quins drets tens?</h2>
     <p>Pots sol·licitar l’<strong>accés, la rectificació, la supressió, la limitació, l’oposició o la portabilitat</strong> de les teves dades, quan correspongui legalment.</p>
@@ -158,7 +158,7 @@ export const patientPrivacyCaHtml = `<article lang="ca" data-water-page-tone="mi
 
     <h2>11. Actualitzacions d’aquesta política</h2>
     <p>Podrem actualitzar aquesta política per adaptar-la a canvis normatius, tecnològics o relacionats amb els nostres serveis.</p>
-    <p><strong>Darrera actualització:</strong> <time datetime="2026-12-05">5 de desembre de 2026</time>.</p>
+    <p><strong>Darrera actualització:</strong> <time datetime="2026-12-13">13 de desembre de 2026</time>.</p>
   </article>`;
 
 export const patientPrivacyEnHtml = `<article lang="en" data-water-page-tone="mist" class="prose-blog mx-auto max-w-[46rem] px-6 pt-28 pb-16 md:px-8 md:pt-36 md:pb-24">
@@ -222,8 +222,8 @@ export const patientPrivacyEnHtml = `<article lang="en" data-water-page-tone="mi
 
     <h2>9. How long do we keep your data?</h2>
     <p>Each service period lasts <strong>three months</strong>. If you decide not to renew, the service ends when the contracted period expires.</p>
-    <p>We delete all your personal data once follow-up ends and we are no longer in contact.</p>
-    <p>Retention of clinical records is governed by <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">Article 17 of Spanish Law 41/2002</a>, where applicable.</p>
+    <p>When follow-up ends, we delete the data we no longer need, except where we are legally required to retain it.</p>
+    <p>This includes <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a17">clinical records</a> where applicable.</p>
 
     <h2>10. What are your rights?</h2>
     <p>You may request <strong>access, rectification, erasure, restriction or portability</strong> of your data, or <strong>object</strong> to its processing, where legally applicable.</p>
@@ -237,5 +237,5 @@ export const patientPrivacyEnHtml = `<article lang="en" data-water-page-tone="mi
 
     <h2>11. Updates to this policy</h2>
     <p>We may update this policy to reflect regulatory or technological changes, or changes to our services.</p>
-    <p><strong>Last updated:</strong> <time datetime="2026-12-05">5 December 2026</time>.</p>
+    <p><strong>Last updated:</strong> <time datetime="2026-12-13">13 December 2026</time>.</p>
   </article>`;
