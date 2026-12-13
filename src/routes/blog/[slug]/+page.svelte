@@ -34,7 +34,7 @@
     description: data.description,
     image: ogImage,
     datePublished: data.date,
-    dateModified: data.updated ?? data.date,
+    dateModified: data.updated,
     inLanguage: ui.locale,
     articleSection: data.category,
     keywords: (data.tags ?? []).join(', '),
@@ -111,7 +111,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.title} | Eima Salut</title>
+  <title>{data.seoTitle} | Eima Salut</title>
   <meta name="description" content={data.seoDescription} />
   {#if data.keywords}
     <meta name="keywords" content={data.keywords} />
@@ -121,19 +121,19 @@
   {#each getPostAlternates(data.slug) as alternate}
     <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
   {/each}
-  <meta property="og:title" content={data.title} />
+  <meta property="og:title" content={`${data.seoTitle} | Eima Salut`} />
   <meta property="og:description" content={data.seoDescription} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:alt" content={data.imageAlt} />
   <meta property="article:published_time" content={data.date} />
-  <meta property="article:modified_time" content={data.updated ?? data.date} />
+  <meta property="article:modified_time" content={data.updated} />
   <meta property="article:author" content={author.url} />
   <meta property="article:section" content={data.category} />
   {#each data.tags ?? [] as tag}
     <meta property="article:tag" content={tag} />
   {/each}
-  <meta name="twitter:title" content={data.title} />
+  <meta name="twitter:title" content={`${data.seoTitle} | Eima Salut`} />
   <meta name="twitter:description" content={data.description} />
   <meta name="twitter:image" content={ogImage} />
   <meta name="twitter:image:alt" content={data.imageAlt} />

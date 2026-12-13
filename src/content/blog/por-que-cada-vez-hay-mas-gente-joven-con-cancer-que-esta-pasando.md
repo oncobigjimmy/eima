@@ -6,6 +6,7 @@ heroEmphasis: "aumento"
 nextPost: "por-que-he-tenido-un-cancer-si-no-hay-antecedentes-en-toda-mi-familia"
 date: 2026-05-14
 updated: 2026-05-14
+seoTitle: "Cáncer en gente joven: ¿por qué aumenta?"
 author: jaume
 category: "Oncología"
 tags: ["cáncer", "adultos jóvenes", "prevención", "ejercicio terapéutico", "oncología"]

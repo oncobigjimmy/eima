@@ -38,6 +38,7 @@ export function load({ params, url }) {
     path: post.path,
     slug: post.slug,
     title: post.title,
+    seoTitle: post.seoTitle,
     description: post.description,
     seoDescription: post.seoDescription,
     titleAccent: post.titleAccent,

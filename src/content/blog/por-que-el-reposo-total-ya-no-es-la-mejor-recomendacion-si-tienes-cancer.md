@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--compact"
 nextPost: "puede-el-ejercicio-frenar-el-crecimiento-de-un-tumor-que-dice-la-ciencia"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "¿Reposo total con cáncer? Ya no se recomienda"
 author: miquel
 category: "Oncología"
 tags: ["cáncer", "ejercicio terapéutico", "fatiga", "tratamiento oncológico"]

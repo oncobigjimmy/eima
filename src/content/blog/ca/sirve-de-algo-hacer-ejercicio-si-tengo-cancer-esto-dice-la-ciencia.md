@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "por-que-el-reposo-total-ya-no-es-la-mejor-recomendacion-si-tienes-cancer"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "Serveix de res fer exercici si tenc càncer?"
 author: jaume
 category: "Oncologia"
 tags: ["càncer", "exercici terapèutic", "fisioteràpia oncològica", "fatiga", "polipíndola"]

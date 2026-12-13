@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "por-que-cada-vez-hay-mas-gente-joven-con-cancer-que-esta-pasando"
 date: 2026-05-16
 updated: 2026-05-16
+seoTitle: "Can exercise slow tumour growth?"
 author: jaume
 category: "Oncology"
 tags: ["cancer", "therapeutic exercise", "oncological physiotherapy", "immune system", "NK cells"]

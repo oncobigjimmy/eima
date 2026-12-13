@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "sirve-de-algo-hacer-ejercicio-si-tengo-cancer-esto-dice-la-ciencia"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "Cancer with no family history: why?"
 author: miquel
 category: "Oncology"
 tags: ["cancer", "prevention", "habits", "lifestyle", "therapeutic exercise"]

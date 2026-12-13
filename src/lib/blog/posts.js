@@ -1,5 +1,5 @@
 /**
- * @typedef {{title?: string, description?: string, seoDescription?: string, titleAccent?: string, heroLabel?: string,
+ * @typedef {{title?: string, seoTitle?: string, description?: string, seoDescription?: string, titleAccent?: string, heroLabel?: string,
  * heroEmphasis?: string, heroTitleClass?: string, nextPost?: string, date?: string,
  * updated?: string, author?: string, category?: string, tags?: string[], image?: string,
  * imageAlt?: string, keywords?: string, readingMinutes?: number,
@@ -26,6 +26,7 @@ export const allPosts = Object.entries(modules)
       language,
       path: getBlogPostPath(toSlug(path), language),
       title: metadata.title ?? 'Sin título',
+      seoTitle: metadata.seoTitle ?? metadata.title ?? 'Sin título',
       description: metadata.description ?? '',
       seoDescription: metadata.seoDescription ?? metadata.description ?? '',
       titleAccent: metadata.titleAccent ?? '',

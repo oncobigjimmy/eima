@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "por-que-cada-vez-hay-mas-gente-joven-con-cancer-que-esta-pasando"
 date: 2026-05-16
 updated: 2026-05-16
+seoTitle: "¿Puede el ejercicio frenar un tumor?"
 author: jaume
 category: "Oncología"
 tags: ["cáncer", "ejercicio terapéutico", "fisioterapia oncológica", "sistema inmune", "células NK"]

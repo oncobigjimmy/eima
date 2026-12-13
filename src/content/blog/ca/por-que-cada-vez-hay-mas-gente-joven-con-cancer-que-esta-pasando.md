@@ -6,6 +6,7 @@ heroEmphasis: "augment"
 nextPost: "por-que-he-tenido-un-cancer-si-no-hay-antecedentes-en-toda-mi-familia"
 date: 2026-05-14
 updated: 2026-05-14
+seoTitle: "Càncer en gent jove: per què augmenta?"
 author: jaume
 category: "Oncologia"
 tags: ["càncer", "adults joves", "prevenció", "exercici terapèutic", "oncologia"]

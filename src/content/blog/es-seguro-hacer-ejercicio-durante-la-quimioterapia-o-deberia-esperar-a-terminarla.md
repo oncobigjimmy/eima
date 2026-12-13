@@ -8,6 +8,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "sirve-de-algo-hacer-ejercicio-si-tengo-cancer-esto-dice-la-ciencia"
 date: 2026-05-16
 updated: 2026-05-16
+seoTitle: "Ejercicio durante la quimioterapia: ¿es seguro?"
 author: miquel
 category: "Oncología"
 tags: ["cáncer", "quimioterapia", "ejercicio terapéutico", "fatiga", "fisioterapia oncológica"]

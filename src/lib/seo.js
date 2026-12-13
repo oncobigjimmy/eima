@@ -50,6 +50,17 @@ export function getSiteSchema(pathname, language) {
   const canonical = getAbsoluteUrl(normalizePath(pathname));
   const organizationId = `${site.url}/#organization`;
   const websiteId = `${site.url}/#website`;
+  const founders = [
+    { id: 'jaume', name: 'Jaume Sansó Servera' },
+    { id: 'miquel', name: 'Miquel Galmés Vives' }
+  ].map((person) => ({
+    '@type': 'Person',
+    '@id': `${site.url}/#${person.id}`,
+    name: person.name,
+    jobTitle: language === 'en' ? 'Physiotherapist' : 'Fisioterapeuta',
+    url: getAbsoluteUrl(getRoutePath('story', language)) + `#${person.id}`,
+    worksFor: { '@id': organizationId }
+  }));
   const pageType =
     key === 'contact'
       ? 'ContactPage'
@@ -70,6 +81,7 @@ export function getSiteSchema(pathname, language) {
       telephone: site.phone,
       email: site.email,
       sameAs: Object.values(site.socials),
+      founder: founders.map((person) => ({ '@id': person['@id'] })),
       areaServed: { '@type': 'Place', name: 'Mallorca' }
     },
     {
@@ -88,7 +100,8 @@ export function getSiteSchema(pathname, language) {
       inLanguage: language === 'es' ? 'es-ES' : language,
       isPartOf: { '@id': websiteId },
       publisher: { '@id': organizationId }
-    }
+    },
+    ...founders
   ];
   if (key === 'home' || key === 'program') {
     const serviceId = site.url + '/#empenta';
@@ -119,26 +132,6 @@ export function getSiteSchema(pathname, language) {
         }))
       });
     }
-  }
-  if (key === 'about' || key === 'story') {
-    graph.push(
-      ...[
-        { id: 'jaume', name: 'Jaume Sansó Servera' },
-        { id: 'miquel', name: 'Miquel Galmés Vives' }
-      ].map((person) => ({
-        '@type': 'Person',
-        '@id': `${site.url}/#${person.id}`,
-        name: person.name,
-        jobTitle:
-          language === 'en'
-            ? 'Physiotherapist'
-            : language === 'ca'
-              ? 'Fisioterapeuta'
-              : 'Fisioterapeuta',
-        url: getAbsoluteUrl(getRoutePath('story', language)) + `#${person.id}`,
-        worksFor: { '@id': organizationId }
-      }))
-    );
   }
   // Blog and articles supply their own complete breadcrumb trail.
   if (key && key !== 'home' && key !== 'blog') {

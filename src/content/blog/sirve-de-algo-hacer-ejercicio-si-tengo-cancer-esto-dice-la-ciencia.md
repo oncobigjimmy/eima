@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "por-que-el-reposo-total-ya-no-es-la-mejor-recomendacion-si-tienes-cancer"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "¿Sirve el ejercicio si tengo cáncer?"
 author: jaume
 category: "Oncología"
 tags: ["cáncer", "ejercicio terapéutico", "fisioterapia oncológica", "fatiga", "polipíldora"]

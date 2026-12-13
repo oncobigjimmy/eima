@@ -30,7 +30,7 @@
       headline: p.title,
       description: p.description,
       datePublished: p.date,
-      dateModified: p.updated ?? p.date,
+      dateModified: p.updated,
       url: `${site.url}${p.path}`
     }))
   };

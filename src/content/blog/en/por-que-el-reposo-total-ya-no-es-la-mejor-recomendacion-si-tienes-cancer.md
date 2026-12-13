@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--compact"
 nextPost: "puede-el-ejercicio-frenar-el-crecimiento-de-un-tumor-que-dice-la-ciencia"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "Total rest with cancer? No longer advised"
 author: miquel
 category: "Oncology"
 tags: ["cancer", "therapeutic exercise", "fatigue", "cancer treatment"]

@@ -7,6 +7,7 @@ heroTitleClass: "blog-post-title--long"
 nextPost: "sirve-de-algo-hacer-ejercicio-si-tengo-cancer-esto-dice-la-ciencia"
 date: 2026-05-15
 updated: 2026-05-15
+seoTitle: "Càncer sense antecedents familiars: per què?"
 author: miquel
 category: "Oncologia"
 tags: ["càncer", "prevenció", "hàbits", "estil de vida", "exercici terapèutic"]

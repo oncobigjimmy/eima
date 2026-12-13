@@ -6,6 +6,7 @@ heroEmphasis: "increase"
 nextPost: "por-que-he-tenido-un-cancer-si-no-hay-antecedentes-en-toda-mi-familia"
 date: 2026-05-14
 updated: 2026-05-14
+seoTitle: "Why is cancer rising among young people?"
 author: jaume
 category: "Oncology"
 tags: ["cancer", "young adults", "prevention", "therapeutic exercise", "oncology"]
