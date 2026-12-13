@@ -89,7 +89,7 @@
       {#each LANGUAGES as item (item.code)}
         <button
           type="button"
-          class="language-selector__button inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-light transition-[background-color,color,border-color,opacity,text-shadow] duration-200 hover:opacity-90
+          class="language-selector__button inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-light
             {light
               ? 'border-[#8CD0D6] text-white'
               : 'border-[#8CD0D6] text-[color:var(--color-brand)]'}
@@ -115,7 +115,7 @@
         bind:this={trigger}
         on:keydown={handleKeydown}
         type="button"
-        class="language-selector__trigger inline-flex min-w-[8.2rem] items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-[12px] font-medium tracking-[0.02em] transition-[background-color,color,border-color,opacity,text-shadow] duration-200 hover:opacity-90
+        class="language-selector__trigger inline-flex min-w-[8.2rem] items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-[12px] font-medium tracking-[0.02em]
           {light
             ? 'border-[#8CD0D6] bg-white/8 text-white'
             : 'border-[#8CD0D6] bg-white/60 text-[color:var(--color-brand)]'}"
@@ -169,6 +169,30 @@
 
   .language-selector__button {
     line-height: 1;
+  }
+
+  .language-selector__trigger,
+  .language-selector__button {
+    transition: background-color var(--dur-estado) var(--ease-calma),
+      box-shadow var(--dur-estado) var(--ease-calma);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.language-selector__trigger, .language-selector__button):hover {
+      background-color: #8cd0d66b;
+      box-shadow: 0 0 0 2px #8cd0d64d;
+    }
+
+    .language-selector--light :is(.language-selector__trigger, .language-selector__button):hover {
+      background-color: #8cd0d633;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .language-selector__trigger,
+    .language-selector__button {
+      transition: none;
+    }
   }
 
   .language-selector__desktop {
