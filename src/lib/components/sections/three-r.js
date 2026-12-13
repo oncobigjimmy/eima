@@ -21,11 +21,18 @@ function startThreeR(root, motion) {
     const CH = ['R', 'R', 'R'], FAMILY = 'Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif';
     const FILL_END = .94;
     let W = 0, H = 0, dpr = 1, mask = null, outline = null, boxes = [], shown = 0, active = -1;
+    let geometryDirty = true, q = 0, inView = false;
+    const invalidate = () => { geometryDirty = true; };
+    addEventListener('scroll', invalidate, { passive: true, signal });
+    const geometry = new ResizeObserver(invalidate);
+    geometry.observe(track);
+    geometry.observe(pin);
+    signal.addEventListener('abort', () => geometry.disconnect());
     function build() {
       const textBottom = rtexts[2].offsetTop + rtexts[2].offsetHeight;
       const spare = Math.max(0, pin.clientHeight - textBottom);
-      root.style.setProperty('--payoff-mobile-lift', `${spare * .8}px`);
       const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return;
+      root.style.setProperty('--payoff-mobile-lift', `${spare * .8}px`);
       W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `600 100px ${FAMILY}`;
@@ -65,16 +72,20 @@ function startThreeR(root, motion) {
     signal.addEventListener('abort', () => clearTimeout(rz));
     if (document.fonts && document.fonts.load) document.fonts.load('600 100px Newsreader').then(() => { if (!signal.aborted) build(); }).catch(() => {});
     return { update(T, dt) {
-      const r = track.getBoundingClientRect();
-      const p = clamp((pin.getBoundingClientRect().top - r.top) / Math.max(1, r.height - pin.offsetHeight));
-      const q = clamp(p / FILL_END);
+      if (geometryDirty) {
+        const r = track.getBoundingClientRect();
+        const p = clamp((pin.getBoundingClientRect().top - r.top) / Math.max(1, r.height - pin.offsetHeight));
+        q = clamp(p / FILL_END);
+        inView = r.top < innerHeight && r.bottom > 0;
+        geometryDirty = false;
+      }
       shown += (q - shown) * (1 - Math.exp(-dt / .16));
       if (q === 1 && shown >= .995) shown = 1;
       const i = Math.min(2, Math.floor(q * 3));
       if (i !== active) { active = i; rtexts.forEach((s, n) => { s.classList.toggle('is-active', n === i); s.classList.toggle('is-past', n < i); }); }
       setBar(rail, shown);
       root.classList.toggle('payoff-ready', shown === 1);
-      if (r.top < innerHeight && r.bottom > 0) draw(T);
+      if (inView) draw(T);
     } };
   }
 

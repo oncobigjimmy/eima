@@ -113,11 +113,11 @@
   .wa-icon-link svg { width: 30px; height: 30px; }
   .wa-bar-link { position: absolute; inset: 0 56px 0 0; display: flex; align-items: center; justify-content: center; gap: .3em; text-align: center; padding: 0 8px; font: 400 15px/1.3 Inter, sans-serif; white-space: nowrap; }
   .wa-bar-link, .wa-bar-link strong, .wa-bar-link span { color: #fff; }
-  .wa-bar-link { opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease-calma), visibility 200ms; }
+  .wa-bar-link { opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-calma); }
   @media (max-width: 767px) { .wa-bar-link { padding-left: 8px; padding-right: 8px; } }
   .wa-bar-link strong { font-weight: 700; }
   .wa-bar-link span { font-weight: 400; }
-  .expanded .wa-bar-link { opacity: 1; visibility: visible; transition-delay: 200ms; }
+  .expanded .wa-bar-link { opacity: 1; pointer-events: auto; transition-delay: 200ms; }
   .floating-whatsapp a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 999px; }
   @media (prefers-reduced-motion: reduce) { .floating-whatsapp, .wa-bar-link, .expanded .wa-bar-link { transition: none; transform: none; } }
 </style>

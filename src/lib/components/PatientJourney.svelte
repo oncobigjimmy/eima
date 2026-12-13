@@ -278,7 +278,7 @@
   .chapter-bar { width: min(720px, calc(100% - 40px)); margin: 2.5rem auto .15rem; }
   .chapter-bar .eb-seg-fill { background: var(--chapter-color); }
   .chapter-bar .eb-labels { margin-top: 8px; }
-  .chapter-bar .eb-seg-label { position: relative; display: block; min-height: 44px; padding-bottom: 23px; color: var(--chapter-color); font-size: 14px; white-space: nowrap; text-align: center; }
+  .chapter-bar .eb-seg-label { position: relative; display: block; min-height: 44px; padding-bottom: 23px; color: #245b7d; font-size: 14px; white-space: nowrap; text-align: center; }
   @media (min-width: 768px) {
     .chapter-bar .eb-seg-label { cursor: pointer; }
     .chapter-bar .eb-seg-label::before { content: ''; position: absolute; inset: auto 0 100%; height: 18px; }
@@ -293,7 +293,7 @@
   .journey-stage { position: relative; height: 360px; touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; }
   .journey-stage.dragging, .journey-stage.dragging .quote-open, .journey-stage.dragging .side-select { cursor: grabbing; }
   .journey-stage.dragging .journey-card { transition: none; }
-  .journey-card { position: absolute; left: 50%; top: 20px; width: 390px; height: 320px; padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; background: #fff; border-radius: 12px; box-shadow: 0 18px 38px #071a2524; transform: translateX(calc(-50% + var(--distance) * 350px)) scale(var(--scale)); filter: blur(var(--blur)); opacity: var(--opacity); transition: transform var(--dur-entrada) var(--ease-calma), filter var(--dur-entrada) var(--ease-calma), opacity var(--dur-entrada) var(--ease-calma); }
+  .journey-card { position: absolute; left: 50%; top: 20px; width: 390px; height: 320px; padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; background: #fff; border-radius: 12px; box-shadow: 0 18px 38px #071a2524; transform: translateX(calc(-50% + var(--distance) * 350px)) scale(var(--scale)); filter: blur(var(--blur)); opacity: var(--opacity); transition: transform var(--dur-entrada) var(--ease-calma), opacity var(--dur-entrada) var(--ease-calma); }
   .key-phrase { white-space: pre-line; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.42; font-weight: 300; font-style: italic; min-height: 0; margin: 0; text-align: center; }
   .quote-open { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: inherit; cursor: grab; }
   .key-phrase span { font: inherit; background: linear-gradient(rgba(64,131,167,.30), rgba(64,131,167,.30)) left center / 0% 84% no-repeat; padding-block: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

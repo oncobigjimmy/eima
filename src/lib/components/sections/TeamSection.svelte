@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { team } from '$lib/data/team';
 </script>
 
@@ -14,11 +15,7 @@
           <div
             class="aspect-[3/4] bg-[color:var(--color-brand-soft)]/20 rounded-[10px] overflow-hidden flex items-center justify-center"
           >
-            <span
-              class="material-symbols-rounded !text-[160px] text-[color:var(--color-brand-soft)]/60"
-            >
-              account_circle
-            </span>
+            <InlineIcon name="account_circle" class="!text-[160px] text-[color:var(--color-brand-soft)]/60" />
           </div>
           <h3 class="mt-6 text-2xl font-light text-center">
             {member.name}
@@ -42,7 +39,7 @@
         class="inline-flex items-center gap-2 rounded-full bg-[color:var(--color-brand-accent)] text-[color:var(--color-brand)] px-6 py-2.5 font-light text-[15px] transition-[transform,font-weight] duration-300 ease-out hover:scale-[1.03] hover:font-bold"
       >
         Más detalles aquí
-        <span class="material-symbols-rounded !text-base">arrow_forward</span>
+        <InlineIcon name="arrow_forward" class="!text-base" />
       </a>
     </div>
   </div>

@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { onMount } from 'svelte';
   import { selectedSituation } from '$lib/data/situation';
   import BrandLogo from '$lib/components/BrandLogo.svelte';
@@ -72,7 +73,7 @@
           class="footer-social relative flex items-center justify-center rounded-full border transition-colors"
         >
           <span class="footer-social-tooltip">{copy.footer.phone}</span>
-          <span class="material-symbols-rounded !text-[18px]">call</span>
+          <InlineIcon name="call" class="!text-[18px]" />
         </a>
         <a
           href={`mailto:${site.email}`}
@@ -80,7 +81,7 @@
           class="footer-social relative flex items-center justify-center rounded-full border transition-colors"
         >
           <span class="footer-social-tooltip">Email</span>
-          <span class="material-symbols-rounded !text-[18px]">mail</span>
+          <InlineIcon name="mail" class="!text-[18px]" />
         </a>
         <a
           href={site.socials.instagram}
@@ -130,7 +131,7 @@
 
   <div class="footer-note border-t">
     <div
-      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-5 text-center text-xs opacity-70 md:flex-row md:px-10"
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-5 text-center text-xs opacity-80 md:flex-row md:px-10"
     >
       <p>{copy.footer.copyrightPrefix} {year} {brandName}</p>
       <p class="inline-flex items-center justify-center gap-1.5">

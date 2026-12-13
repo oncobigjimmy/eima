@@ -2,7 +2,7 @@
   import { scrollContrast } from '$lib/actions/scrollContrast';
   import { getAuthor } from '$lib/blog/authors.js';
   import { getBlogCopy } from '$lib/i18n/blog';
-  /** @type {Omit<ReturnType<typeof import('$lib/blog/posts').getPosts>[number], 'Component' | 'seoDescription' | 'heroLabel' | 'heroEmphasis' | 'heroTitleClass' | 'nextPost' | 'keywords' | 'faq'>} */
+  /** @type {Omit<ReturnType<typeof import('$lib/blog/posts').getPosts>[number], 'Component' | 'seoTitle' | 'seoDescription' | 'heroLabel' | 'heroEmphasis' | 'heroTitleClass' | 'nextPost' | 'keywords' | 'faq'>} */
   export let post;
 
   $: author = getAuthor(post.author);

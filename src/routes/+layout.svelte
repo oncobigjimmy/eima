@@ -7,7 +7,6 @@
   onMount(restoreSituation);
   import { afterNavigate } from '$app/navigation';
   import { createPageStore } from '$lib/page-store';
-  import '@fontsource/material-symbols-rounded/300.css';
   import interLightFont from '@fontsource/inter/files/inter-latin-300-normal.woff2?url';
   import '../app.css';
   import '../lib/components/site-water.css';
@@ -52,20 +51,28 @@
     const desktop = window.matchMedia('(min-width: 1100px)');
     const closeOnDesktop = () => { if (desktop.matches) closeMobileMenu(); };
     desktop.addEventListener('change', closeOnDesktop);
+    let max = 1;
     const updateProgress = () => {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollProgress = Math.min(1, Math.max(0, window.scrollY / max));
-      scrollThumbRatio = Math.min(1, Math.max(.035, window.innerHeight / document.documentElement.scrollHeight));
+    };
+    const measureProgress = () => {
+      const height = document.documentElement.scrollHeight;
+      max = Math.max(1, height - window.innerHeight);
+      scrollThumbRatio = Math.min(1, Math.max(.035, window.innerHeight / height));
+      updateProgress();
     };
 
-    updateProgress();
+    const contentSize = new ResizeObserver(measureProgress);
+    contentSize.observe(document.body);
+    measureProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    window.addEventListener('resize', measureProgress);
 
     return () => {
       desktop.removeEventListener('change', closeOnDesktop);
       window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      window.removeEventListener('resize', measureProgress);
+      contentSize.disconnect();
     };
   });
 </script>

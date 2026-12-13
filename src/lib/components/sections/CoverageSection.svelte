@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { coverage } from '$lib/data/coverage';
 
   let postcode = '';
@@ -24,9 +25,7 @@
       <div
         class="aspect-[4/3] w-full max-w-md rounded-[10px] bg-[color:var(--color-brand-soft)]/10 flex items-center justify-center"
       >
-        <span class="material-symbols-rounded !text-[120px] text-[color:var(--color-brand-soft)]/40"
-          >map</span
-        >
+        <InlineIcon name="map" class="!text-[120px] text-[color:var(--color-brand-soft)]/40" />
       </div>
     </div>
 

@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { selectedSituation } from '$lib/data/situation';
   import { site } from '$lib/site';
   import { getWhatsAppHref } from '$lib/i18n/copy';
@@ -18,7 +19,7 @@
         class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand text-inverse px-6 py-3
           hover:scale-102 transition-[transform,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
-        <span class="material-symbols-rounded">call</span>
+        <InlineIcon name="call" />
         <span>{site.phoneLocal}</span>
       </a>
       <a
@@ -28,7 +29,7 @@
         class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand text-brand px-6 py-3
           hover:bg-brand hover:text-inverse transition-[background-color,color,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
-        <span class="material-symbols-rounded">chat</span>
+        <InlineIcon name="chat" />
         <span>WhatsApp</span>
       </a>
       <a
@@ -36,7 +37,7 @@
         class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-default text-primary px-6 py-3
           hover:border-brand hover:text-brand transition-[border-color,color,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
-        <span class="material-symbols-rounded">mail</span>
+        <InlineIcon name="mail" />
         <span>{site.email}</span>
       </a>
       <a
@@ -44,7 +45,7 @@
         class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-default text-primary px-6 py-3
           hover:border-brand hover:text-brand transition-[border-color,color,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
-        <span class="material-symbols-rounded">edit_note</span>
+        <InlineIcon name="edit_note" />
         <span>Formulario de contacto</span>
       </a>
     </div>

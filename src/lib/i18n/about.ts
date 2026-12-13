@@ -117,7 +117,7 @@ const esAbout = {
     middle: 'también necesita',
     accentTwo: 'tiempo.',
     paragraphs: [
-      'Creamos <strong style="color: #4083A7;">Eima Salut</strong> para personas que <strong>no quieren que la vida quede en pausa</strong> y desean seguir cuidándose durante y después del cáncer, sin que el ejercicio se convierta en una carga más.',
+      'Creamos <strong style="color: #245b7d;">Eima Salut</strong> para personas que <strong>no quieren que la vida quede en pausa</strong> y desean seguir cuidándose durante y después del cáncer, sin que el ejercicio se convierta en una carga más.',
       'Por eso <strong>combinamos una primera valoración en casa con un seguimiento online</strong>: sabemos que el cansancio, las citas médicas y la vida diaria ya ocupan demasiado espacio.',
       'Así podemos adaptar el ejercicio <strong>sin añadir desplazamientos innecesarios ni más carga a tu día a día.</strong>'
     ],
@@ -233,7 +233,7 @@ const caAbout = {
     middle: 'també necessita',
     accentTwo: 'temps.',
     paragraphs: [
-      'Cream <strong style="color: #4083A7;">Eima Salut</strong> per a persones que <strong>no volen que la vida quedi en pausa</strong> i volen continuar cuidant-se durant i després del càncer, sense que l’exercici es converteixi en una càrrega més.',
+      'Cream <strong style="color: #245b7d;">Eima Salut</strong> per a persones que <strong>no volen que la vida quedi en pausa</strong> i volen continuar cuidant-se durant i després del càncer, sense que l’exercici es converteixi en una càrrega més.',
       'Per això <strong>combinam una primera valoració a casa amb un seguiment online</strong>: sabem que el cansament, les cites mèdiques i la vida diària ja ocupen massa espai.',
       'Així podem adaptar l’exercici <strong>sense afegir desplaçaments innecessaris ni més càrrega al teu dia a dia.</strong>'
     ],
@@ -370,7 +370,7 @@ const enAbout = {
     middle: 'also needs',
     accentTwo: 'time.',
     paragraphs: [
-      'We created <strong style="color: #4083A7;">Eima Salut</strong> for people who <strong>do not want life to be put on hold</strong> and want to keep looking after themselves during and after cancer, without exercise becoming another burden.',
+      'We created <strong style="color: #245b7d;">Eima Salut</strong> for people who <strong>do not want life to be put on hold</strong> and want to keep looking after themselves during and after cancer, without exercise becoming another burden.',
       'That is why <strong>we combine an initial assessment at home with online follow-up</strong>: we know that fatigue, medical appointments and daily life already take up too much space.',
       'This lets us adapt exercise <strong>without adding unnecessary journeys or more burden to your daily life.</strong>'
     ],

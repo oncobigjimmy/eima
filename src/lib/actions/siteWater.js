@@ -8,6 +8,11 @@ function startWater(root, motion, restart) {
   const controller = new AbortController();
   const { signal } = controller;
   const STILL = motion.matches;
+  const lightweight = navigator.maxTouchPoints > 0
+    || matchMedia('(pointer: coarse)').matches
+    || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+  const SCALE = lightweight ? .33 : .5;
+  const frameInterval = lightweight ? 1000 / 30 : 0;
   const headerTones = { shore: [1, 0, 0], mist: [0, 1, 0], deep: [0, 0, 1] };
   const headerFade = 18;
 
@@ -78,7 +83,6 @@ function startWater(root, motion, restart) {
     const U = {};
     ['uRes', 'uT', 'uScroll', 'uPtr', 'uTone'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
 
-    const SCALE = .5;                                   // media resolución
     const size = () => {
       const w = Math.max(2, Math.round(c.clientWidth * SCALE)), h = Math.max(2, Math.round(c.clientHeight * SCALE));
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
@@ -131,6 +135,8 @@ function startWater(root, motion, restart) {
   let dictionaryWater;
   let progressSurfaces = [];
   let goalsWater;
+  let headerHeight = 0;
+  let scaleX = SCALE, scaleY = SCALE;
   const header = root.querySelector('header');
   const footer = root.querySelector('footer.footer');
   const headerCanvas = header.querySelector('.header-water');
@@ -154,12 +160,13 @@ function startWater(root, motion, restart) {
         const ownBackground = node.hasAttribute('data-water-tone') || node.hasAttribute('data-water-surface');
         const style = getComputedStyle(node);
         const opacity = style.backgroundColor.match(/[\d.]+/g)?.map(Number);
-        const blocked = node.matches('[data-water-media], .photo-text-contrast, .photo-text-contrast--light, [role="dialog"], dialog, [aria-hidden="true"], .material-symbols-rounded, .desktop-filters, .exploration-label, .bridge-body') ||
+        const blocked = node.matches('[data-water-media], .photo-text-contrast, .photo-text-contrast--light, [role="dialog"], dialog, [aria-hidden="true"], .desktop-filters, .exploration-label, .bridge-body') ||
           (!ownBackground && (style.backgroundImage !== 'none' || (opacity && (opacity[3] ?? 1) >= .65))) ||
           protectedFromWater(node.parentElement);
         protectedNodes.set(node, blocked);
         return blocked;
       };
+      const measurements = [];
       for (const node of area.querySelectorAll(text)) {
         if (!node.textContent?.trim() || protectedFromWater(node)) continue;
         const color = getComputedStyle(node).color;
@@ -168,7 +175,10 @@ function startWater(root, motion, restart) {
         const [r, g, b] = values;
         const light = r * .2126 + g * .7152 + b * .0722 >= 150;
         const blue = b - r > 18 && g - r > 10;
-        node.dataset.waterInk = `${light ? 'pale' : 'dark'}${blue ? '-blue' : ''}`;
+        measurements.push([node, color, `${light ? 'pale' : 'dark'}${blue ? '-blue' : ''}`]);
+      }
+      for (const [node, color, ink] of measurements) {
+        node.dataset.waterInk = ink;
         node.dataset.waterColor = color;
         inkNodes.add(node);
       }
@@ -182,6 +192,7 @@ function startWater(root, motion, restart) {
     }
     marked.clear();
     surfaces = pageSurfaces();
+    const measurements = [];
     for (const section of surfaces) {
       if (section.hasAttribute('data-water-tone')) continue;
       const { backgroundColor, backgroundImage } = getComputedStyle(section);
@@ -189,8 +200,12 @@ function startWater(root, motion, restart) {
       const values = backgroundColor.match(/[\d.]+/g)?.map(Number);
       if (!values || (values[3] ?? 1) < .95) continue;
       const [r, g, b] = values;
-      section.dataset.waterSurface = r * .2126 + g * .7152 + b * .0722 < 150 ? 'deep'
+      const tone = r * .2126 + g * .7152 + b * .0722 < 150 ? 'deep'
         : r >= 250 && g >= 250 && b >= 250 ? 'shore' : 'mist';
+      measurements.push([section, tone]);
+    }
+    for (const [section, tone] of measurements) {
+      section.dataset.waterSurface = tone;
       marked.add(section);
     }
     markInk();
@@ -227,12 +242,12 @@ function startWater(root, motion, restart) {
     dictionaryWater = main.querySelector('.dictionary-water');
     progressSurfaces = main.querySelectorAll('.exploration-water, .mobile-step-water');
     goalsWater = main.querySelector('.goals-water');
+    scaleX = canvas.width / Math.max(1, canvas.clientWidth);
+    scaleY = canvas.height / Math.max(1, canvas.clientHeight);
     needsSample = false;
   }
 
   function copyWaterRegion(target, rect) {
-    const scaleX = canvas.width / canvas.clientWidth;
-    const scaleY = canvas.height / canvas.clientHeight;
     const width = Math.max(1, Math.round(rect.width * scaleX));
     const height = Math.max(1, Math.round(rect.height * scaleY));
     if (target.width !== width || target.height !== height) {
@@ -259,13 +274,18 @@ function startWater(root, motion, restart) {
   const water = initWater();
   sampleTheme();
   const tone = [...headerTones[theme]];
-  let last = performance.now(), time = STILL ? 14 : 0, frameId = 0;
+  let last = performance.now(), nextFrame = 0, time = STILL ? 14 : 0, frameId = 0;
+  let staticFrameDrawn = false;
+  let headerCopied = false;
   function frame(now) {
     frameId = 0;
+    if (now < nextFrame - .5) { schedule(); return; }
+    if (frameInterval) nextFrame = Math.max(now, nextFrame + frameInterval);
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     if (!STILL) time += dt;
-    if (needsSample) sampleTheme();
+    const dirty = needsSample;
+    if (dirty) sampleTheme();
     const targetTone = headerTones[theme];
     const blend = STILL ? 1 : 1 - Math.exp(-dt / .32);
     for (let i = 0; i < 3; i++) tone[i] += (targetTone[i] - tone[i]) * blend;
@@ -288,19 +308,25 @@ function startWater(root, motion, restart) {
           copyWaterRegion(goalsWater, rect);
         }
       }
-      water.draw(time, scrollY, dt, tone);
+      const changed = !STILL || dirty || !staticFrameDrawn || dictionaryVisible || Boolean(goalsWater);
+      if (changed || (headerOn && !headerCopied)) {
+        water.draw(time, scrollY, dt, tone);
+        staticFrameDrawn = true;
+      }
       if (!root.classList.contains('water-rendered')) root.classList.add('water-rendered');
       for (const progressWater of progressSurfaces) {
         const rect = progressWater.getBoundingClientRect();
         if (rect.width > 0 && rect.top < innerHeight && rect.bottom > 0) copyWaterRegion(progressWater, rect);
       }
-      if (headerContext && headerOn) {
-        const height = Math.max(1, Math.round((header.offsetHeight + headerFade) * canvas.height / canvas.clientHeight));
+      if (!headerOn) headerCopied = false;
+      if (headerContext && headerOn && (changed || !headerCopied)) {
+        const height = Math.max(1, Math.round((headerHeight + headerFade) * scaleY));
         if (headerCanvas.width !== canvas.width || headerCanvas.height !== height) {
           headerCanvas.width = canvas.width;
           headerCanvas.height = height;
         }
         headerContext.drawImage(canvas, 0, 0, canvas.width, height, 0, 0, canvas.width, height);
+        headerCopied = true;
       }
       if (copyToHero && !STILL) {
         const context = copyToHero.getContext('2d');
@@ -326,8 +352,9 @@ function startWater(root, motion, restart) {
   window.addEventListener('scroll', invalidateTheme, { passive: true, signal });
   window.addEventListener('resize', invalidateTheme, { signal });
   const headerSize = new ResizeObserver(() => {
-    root.style.setProperty('--water-header-height', header.offsetHeight + 'px');
-    schedule();
+    headerHeight = header.offsetHeight;
+    root.style.setProperty('--water-header-height', headerHeight + 'px');
+    invalidateTheme();
   });
   headerSize.observe(header);
   const contentSize = new ResizeObserver(invalidateTheme);
@@ -359,10 +386,25 @@ function startWater(root, motion, restart) {
 /** @param {HTMLElement} root */
 export function siteWater(root) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let stop = startWater(root, motion, refresh);
-  function refresh() { stop(); stop = startWater(root, motion, refresh); }
-  motion.addEventListener('change', refresh);
+  let idle = 0;
+  let timer = 0;
+  let stop;
+  function refresh() { stop?.(); stop = startWater(root, motion, refresh); }
+  function queue() {
+    if ('requestIdleCallback' in window) idle = window.requestIdleCallback(refresh, { timeout: 1000 });
+    else timer = window.setTimeout(refresh, 0);
+  }
+  function motionChanged() { if (stop) refresh(); }
+  if (document.readyState === 'complete') queue();
+  else window.addEventListener('load', queue, { once: true });
+  motion.addEventListener('change', motionChanged);
   return {
-    destroy() { motion.removeEventListener('change', refresh); stop(); }
+    destroy() {
+      window.removeEventListener('load', queue);
+      if (idle) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
+      motion.removeEventListener('change', motionChanged);
+      stop?.();
+    }
   };
 }

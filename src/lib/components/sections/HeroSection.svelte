@@ -59,10 +59,13 @@
     muted
     loop
     playsinline
+    poster="/videos/hero-poster.webp"
+    preload="metadata"
     data-hero-video
     aria-hidden="true"
   >
-    <source src="/videos/hero.mp4" type="video/mp4" />
+    <source media="(max-width: 767px)" src="/videos/hero-mobile-v2.mp4" type="video/mp4" />
+    <source src="/videos/hero-v2.mp4" type="video/mp4" />
   </video>
   <div class="photo-tint" aria-hidden="true"></div>
   <div
@@ -74,10 +77,11 @@
     <div class="max-w-3xl leading-[1.02] tracking-tight">
 
       <span class="block text-[2.1rem] font-normal text-white md:text-6xl">{hero.intro}</span>
+      <span class="sr-only">{prefix + words[2]}</span>
       <span
         class="mt-1 block text-5xl font-bold text-white md:mt-2 md:text-[5rem]"
         class:review-typed={true}
-        aria-label={prefix + words[2]}
+        aria-hidden="true"
       >
         <span aria-hidden="true">{prefix}</span>{#key $language}<TypedSequence {words} />{/key}
       </span>

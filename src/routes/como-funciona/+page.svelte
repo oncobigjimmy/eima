@@ -81,11 +81,13 @@
     muted
     loop
     playsinline
-    preload="auto"
+    poster="/videos/como-funciona-hero-poster.webp"
+    preload="metadata"
     data-hero-video
     aria-hidden="true"
   >
-    <source src="/videos/como-funciona-hero.mp4" type="video/mp4" />
+    <source media="(max-width: 767px)" src="/videos/como-funciona-hero-mobile-v2.mp4" type="video/mp4" />
+    <source src="/videos/como-funciona-hero-v2.mp4" type="video/mp4" />
   </video>
 
   <div

@@ -127,7 +127,7 @@
         <a
           href={link.href}
           aria-current={isActive(link.href, pathname) ? 'page' : undefined}
-          class="relative text-[16px] transition-[color,font-weight,text-shadow] duration-300 ease-out after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-[transform,box-shadow] after:duration-300 after:ease-out hover:font-bold hover:after:scale-x-100
+          class="relative text-[16px]  after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100
             {isActive(link.href, pathname)
               ? lightHeader
                 ? 'font-bold text-white after:scale-x-100'

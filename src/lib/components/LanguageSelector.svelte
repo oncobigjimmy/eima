@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { goto } from '$app/navigation';
   import { tick } from 'svelte';
   import { createPageStore } from '$lib/page-store';
@@ -101,7 +102,6 @@
                 ? 'bg-white/5'
                 : 'bg-white/45'}"
           aria-pressed={currentLanguageCode === item.code}
-          aria-label={`${currentLanguageCode === 'en' ? 'Change language to' : currentLanguageCode === 'ca' ? 'Canvia l’idioma a' : 'Cambiar idioma a'} ${item.name}`}
           on:click={() => chooseLanguage(item.code)}
         >
           <span class={`language-flag language-flag--${item.code}`} aria-hidden="true"></span>
@@ -127,9 +127,7 @@
           <span class={`language-flag language-flag--${currentLanguage.code}`} aria-hidden="true"></span>
           <span>{currentLanguage.displayName}</span>
         </span>
-        <span class="material-symbols-rounded language-selector__chevron" aria-hidden="true">
-          expand_more
-        </span>
+        <InlineIcon name="expand_more" class="!text-base" />
       </button>
 
       {#if dropdownOpen}
@@ -201,11 +199,6 @@
 
   .language-selector__mobile {
     display: flex;
-  }
-
-  .language-selector__chevron {
-    font-size: 1rem;
-    line-height: 1;
   }
 
   .language-flag {

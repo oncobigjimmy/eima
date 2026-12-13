@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { selectedSituation } from '$lib/data/situation';
   import { slide } from 'svelte/transition';
   import { getWhatsAppHref } from '$lib/i18n/copy';
@@ -136,7 +137,7 @@
                 }`}
                 aria-hidden="true"
               >
-                <span class="material-symbols-rounded !text-[20px]">expand_more</span>
+                <InlineIcon name="expand_more" class="!text-[20px]" />
               </span>
             </button>
 

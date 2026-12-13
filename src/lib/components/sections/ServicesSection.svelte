@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { services } from '$lib/data/services';
 </script>
 
@@ -13,7 +14,7 @@
     {#each services as service (service.slug)}
       <article class="bg-primary border border-default rounded-2xl p-6 hover:border-brand transition-colors duration-200">
         <div class="w-12 h-12 rounded-lg bg-brand/10 text-brand flex items-center justify-center mb-4">
-          <span class="material-symbols-rounded">{service.icon}</span>
+          <InlineIcon name={service.icon} />
         </div>
         <h3 class="text-lg font-semibold text-primary mb-2">{service.title}</h3>
         <p class="text-secondary text-sm leading-relaxed">{service.description}</p>

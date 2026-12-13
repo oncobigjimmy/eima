@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { getBlogCopy } from '$lib/i18n/blog';
   import { getRoutePath } from '$lib/i18n/routes';
   /** @type {import('$lib/i18n/copy').Language} */
@@ -22,7 +23,7 @@
         class="h-full w-full object-cover object-top" loading="lazy" decoding="async"
       />
     {:else}
-      <span class="material-symbols-rounded !text-3xl">account_circle</span>
+      <InlineIcon name="account_circle" class="!text-3xl" />
     {/if}
   </div>
   <div class="flex-1">

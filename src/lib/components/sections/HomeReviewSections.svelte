@@ -122,7 +122,7 @@
             <p class="poster-description poster-description--review">{@html ui.posterDescription}</p>
           </div>
           <div class="poster-phone" role="img" aria-label={ui.phoneAlt}>
-            <img class="poster-phone-base" src="/vsl-harbiz-hand.webp" alt="" width="898" height="1751" loading="lazy" />
+            <img class="poster-phone-base" src="/vsl-harbiz-hand.webp" alt="" width="300" height="584" loading="lazy" />
             <img class="poster-phone-screen" src="/harbiz-client-agenda.png" alt="" width="576" height="1280" loading="lazy" />
           </div>
           <button type="button" class="poster-play" on:click={openVideoNotice} aria-label={ui.play} aria-haspopup="dialog">
@@ -240,7 +240,7 @@
   }
   .situation-card .situation-quote.situation-quote-mobile { display: none; }
   .situation-quote > span { display: block; font: inherit; }
-  .situation-card { position: relative; z-index: 0; border: 1px solid #8cd0d642; border-radius: 10px; background: #ffffff08; padding: 1.8rem 1.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 252px; transform-origin: center; transition: opacity var(--dur-estado) var(--ease-calma), filter var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma), border-color var(--dur-estado) var(--ease-calma), box-shadow var(--dur-estado) var(--ease-calma), background-color var(--dur-estado) var(--ease-calma); }
+  .situation-card { position: relative; z-index: 0; border: 1px solid #8cd0d642; border-radius: 10px; background: #ffffff08; padding: 1.8rem 1.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 252px; transform-origin: center; transition: opacity var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
   .situation-letter { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 7.2rem; line-height: .8; transform: translateY(-6px); color: #8cd0d6; margin-bottom: 1rem; text-align: center; }
   .situation-card .situation-quote { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 2vw, 22px); line-height: 1.32; color: #fff; text-wrap: pretty; }
   .situations-closing { color: #e8f8e0; line-height: 1.7; max-width: 660px; margin: 0 auto 1.5rem; }

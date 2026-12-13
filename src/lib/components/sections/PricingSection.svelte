@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { selectedSituation } from '$lib/data/situation';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
@@ -35,7 +36,7 @@
           hover:scale-102 transition-[transform,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
         <span>Reservar primera consulta</span>
-        <span class="material-symbols-rounded">arrow_forward</span>
+        <InlineIcon name="arrow_forward" />
       </a>
       <a
         href={whatsappHref}
@@ -44,7 +45,7 @@
         class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-inverse/40 text-inverse px-6 py-3
           hover:bg-inverse hover:text-brand transition-[background-color,color,font-weight] duration-300 ease-out font-light hover:font-bold"
       >
-        <span class="material-symbols-rounded">chat</span>
+        <InlineIcon name="chat" />
         <span>Pregúntanos por WhatsApp</span>
       </a>
     </div>

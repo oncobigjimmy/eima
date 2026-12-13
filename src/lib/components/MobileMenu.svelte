@@ -100,8 +100,8 @@
     }
     .mobile-menu--dark .menu-panel { background: rgb(20 40 52 / 58%); }
   }
-  .mobile-menu { pointer-events: none; visibility: hidden; transition: visibility 0s 260ms; }
-  .mobile-menu--open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
+  .mobile-menu { pointer-events: none; opacity: 0; transition: opacity 0s 260ms; }
+  .mobile-menu--open { pointer-events: auto; opacity: 1; transition-delay: 0s; }
   .mobile-menu--open .menu-panel { transform: translateX(0); transition: transform 380ms var(--ease-calma); }
   .menu-link { border-color: color-mix(in srgb, currentColor 22%, transparent); }
   .menu-link, .menu-controls { opacity: 0; transform: translateY(8px); transition: opacity 140ms ease, transform 140ms var(--ease-calma); }

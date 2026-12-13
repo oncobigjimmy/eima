@@ -30,8 +30,11 @@ export function typographyPreview(root, variant) {
   function apply() {
     frame = 0;
     restore();
-    /** @type {{node: HTMLElement, pixels: number, weight: number, accent: boolean, accentLeading: string}[]} */
+    /** @type {{node: HTMLElement, renderedSize: number, weight: number, accent: boolean, accentLeading: string}[]} */
     const updates = [];
+    const viewport = window.innerWidth;
+    const mobile = viewport < 768;
+    const wide = viewport >= 1024;
     for (const node of root.querySelectorAll('*')) {
       if (!(node instanceof HTMLElement) || !node.textContent?.trim() || node.matches('script, style, option') || node.closest('[data-newsreader-fixed]')) continue;
       const style = getComputedStyle(node);
@@ -47,12 +50,22 @@ export function typographyPreview(root, variant) {
           if (accent) accentLeading = style.display === 'inline' ? '0' : title.lineHeight;
         }
       }
-      if (isNewsreader || accent) updates.push({
-        node, pixels: parseFloat(style.fontSize), weight: Number(style.fontWeight), accent, accentLeading
-      });
+      if (!isNewsreader && !accent) continue;
+      const pixels = parseFloat(style.fontSize);
+      const size = pixels + 3;
+      const mobileTitle = mobile && node.closest('h1, h2, h3, h4, h5, h6, [role="heading"]');
+      const mobileAccentSize = mobile ? parseFloat(style.getPropertyValue('--newsreader-mobile-accent-size')) : NaN;
+      const sectionAccent = accent && wide && Math.abs(pixels - 50) < .05 &&
+        node.closest('.home-es-rhythm h2, .home-es-rhythm [role="heading"], .program-es-rhythm h2');
+      const desktopAccentSize = accent && wide ? parseFloat(style.getPropertyValue('--newsreader-desktop-accent-size')) : NaN;
+      const renderedSize = Number.isFinite(mobileAccentSize) ? mobileAccentSize
+        : Number.isFinite(desktopAccentSize) ? desktopAccentSize
+        : sectionAccent ? 54 : mobileTitle && Math.abs(size - 35) < .05 ? 36 : size;
+      updates.push({ node, renderedSize, weight: Number(style.fontWeight), accent, accentLeading });
     }
 
-    for (const { node, accent, pixels, weight, accentLeading } of updates) {
+    // Batch the computed-style reads above before any inline style write.
+    for (const { node, accent, renderedSize, weight, accentLeading } of updates) {
       if (accent) {
         change(node, 'font-style', 'italic');
         change(node, 'line-height', accentLeading);
@@ -62,18 +75,6 @@ export function typographyPreview(root, variant) {
       }
       change(node, 'font-family', 'Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif');
       if (accent || weight < 400) change(node, 'font-weight', '400');
-      const size = pixels + 3;
-      const mobileTitle = window.innerWidth < 768 && node.closest('h1, h2, h3, h4, h5, h6, [role="heading"]');
-      const mobileAccentSize = window.innerWidth < 768
-        ? parseFloat(getComputedStyle(node).getPropertyValue('--newsreader-mobile-accent-size'))
-        : NaN;
-      const sectionAccent = accent && window.innerWidth >= 1024 && Math.abs(pixels - 50) < .05 &&
-        node.closest('.home-es-rhythm h2, .home-es-rhythm [role="heading"], .program-es-rhythm h2');
-      const desktopAccentSize = accent && window.innerWidth >= 1024
-        ? parseFloat(getComputedStyle(node).getPropertyValue('--newsreader-desktop-accent-size')) : NaN;
-      const renderedSize = Number.isFinite(mobileAccentSize) ? mobileAccentSize
-        : Number.isFinite(desktopAccentSize) ? desktopAccentSize
-        : sectionAccent ? 54 : mobileTitle && Math.abs(size - 35) < .05 ? 36 : size;
       change(node, 'font-size', `${renderedSize}px`);
     }
   }

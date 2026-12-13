@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 import adapter from '@sveltejs/adapter-node';
 import { mdsvex } from 'mdsvex';
-import { copyFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, renameSync, writeFileSync } from 'node:fs';
 
 const nodeAdapter = adapter();
 const canonicalAdapter = {
@@ -13,11 +13,23 @@ const canonicalAdapter = {
     await nodeAdapter.adapt(builder);
     renameSync('build/handler.js', 'build/svelte-handler.js');
     copyFileSync('server/canonical-domain.mjs', 'build/canonical-domain.mjs');
+    copyFileSync('server/video-cache.mjs', 'build/video-cache.mjs');
+    appendFileSync(
+      'build/index.js',
+      "\nimport { server as nodeServer } from './server/adapter-index.js';\n" +
+        "import { applyVideoCache } from './video-cache.mjs';\n" +
+        "nodeServer.prependListener('request', applyVideoCache);\n"
+    );
     writeFileSync(
       'build/handler.js',
       "import { handler as appHandler } from './svelte-handler.js';\n" +
         "import { withCanonicalDomain } from './canonical-domain.mjs';\n" +
-        'export const handler = withCanonicalDomain(appHandler);\n'
+        "import { applyVideoCache } from './video-cache.mjs';\n" +
+        'const canonicalHandler = withCanonicalDomain(appHandler);\n' +
+        'export const handler = (request, response, next) => {\n' +
+        '  applyVideoCache(request, response);\n' +
+        '  return canonicalHandler(request, response, next);\n' +
+        '};\n'
     );
   }
 };

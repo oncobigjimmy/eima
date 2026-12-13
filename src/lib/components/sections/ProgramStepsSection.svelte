@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { selectedSituation } from '$lib/data/situation';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { watchReducedMotion } from '$lib/motion';
@@ -206,7 +207,7 @@
             <div
               class="inline-flex items-center justify-center gap-3 rounded-full bg-[#233F4E] px-6 py-3 text-[15px] font-medium text-white shadow-[0_8px_18px_rgba(14,29,38,0.08)]"
             >
-              <span class="material-symbols-rounded !text-[20px]">calendar_month</span>
+              <InlineIcon name="calendar_month" class="!text-[20px]" />
               {stepsCopy.badge}
             </div>
           </div>

@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { process } from '$lib/data/process';
 
   let active = 0;
@@ -59,7 +60,7 @@
         class="inline-flex items-center gap-2 rounded-full bg-[color:var(--color-brand-accent)] text-[color:var(--color-brand)] px-6 py-2.5 font-light text-[15px] transition-[transform,font-weight] duration-300 ease-out hover:scale-[1.03] hover:font-bold"
       >
         Saber más
-        <span class="material-symbols-rounded !text-base">arrow_forward</span>
+        <InlineIcon name="arrow_forward" class="!text-base" />
       </a>
     </div>
   </div>

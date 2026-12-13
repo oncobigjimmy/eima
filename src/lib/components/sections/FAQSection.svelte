@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { selectedSituation } from '$lib/data/situation';
   import { getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
@@ -61,9 +62,7 @@
             class="shrink-0 w-9 h-9 rounded-full border border-[color:var(--color-brand-accent)] flex items-center justify-center transition-transform
               {visibleIndex === i ? 'rotate-180 duration-250' : 'rotate-0 duration-200'}"
           >
-            <span class="material-symbols-rounded !text-[18px] text-[color:var(--color-brand-accent)]"
-              >expand_more</span
-            >
+            <InlineIcon name="expand_more" class="!text-[18px] text-[color:var(--color-brand-accent)]" />
           </span>
         </summary>
         {#if visibleIndex === i}

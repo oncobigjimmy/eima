@@ -1,4 +1,5 @@
 <script>
+  import InlineIcon from '$lib/components/InlineIcon.svelte';
   import { getBlogCopy } from '$lib/i18n/blog';
   /** @type {import('$lib/i18n/copy').Language} */
   export let language = 'es';
@@ -22,18 +23,18 @@
 
 <div class="post-meta flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-sm font-light opacity-80">
   <span class="post-meta-date inline-flex items-center gap-1">
-    <span class="material-symbols-rounded !text-base">calendar_today</span>
+    <InlineIcon name="calendar_today" class="!text-base" />
     <time datetime={date}>{formatDate(date, ui.locale)}</time>
   </span>
   {#if updated && updated !== date}
     <span class="post-meta-updated inline-flex items-center gap-1">
-      <span class="material-symbols-rounded !text-base">update</span>
+      <InlineIcon name="update" class="!text-base" />
       {ui.updated} <time datetime={updated}>{formatDate(updated, ui.locale)}</time>
     </span>
   {/if}
   {#if readingMinutes}
     <span class="post-meta-reading inline-flex items-center gap-1">
-      <span class="material-symbols-rounded !text-base">schedule</span>
+      <InlineIcon name="schedule" class="!text-base" />
       {readingMinutes} {ui.reading}
     </span>
   {/if}
