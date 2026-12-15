@@ -375,3 +375,19 @@ body {
 @media (prefers-reduced-motion: reduce) { .standard-entry-pending { opacity: 1; transform: none; transition: none; } }
 
 .photo-tint { position: absolute; inset: 0; background: #245b7d; mix-blend-mode: color; opacity: var(--photo-tint, .3); pointer-events: none; }
+
+@font-face {
+  font-family: Fraunces;
+  src: url('/fonts/fraunces/fraunces-latin-300-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url('/fonts/fraunces/fraunces-latin-300-700-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}

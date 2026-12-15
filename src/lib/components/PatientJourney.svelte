@@ -120,7 +120,7 @@
 
   // Keep the full text width and include the relevant question where it fits.
   const responsePreviewBands: Record<string, [number, number]> = {
-    'gimnasio-y-excursiones': [.283, .431],
+    'gimnasio-y-excursiones': [.025, .445],
     'progress-12': [.02, .45],
     'difficult-day-1': [.58, .98],
     'difficult-day-weak-fog': [.04, .96],
@@ -249,8 +249,11 @@
                   {/if}
                 {/if}
               </span>
-              <span class="magnify" aria-hidden="true"><SearchIcon /></span>
-            <span class="capture-hint" aria-hidden="true"><span class="hint-desktop">{copy.captureHint}</span><span class="hint-mobile">{pageLanguage === 'es' ? 'Pulsa para ampliar' : pageLanguage === 'ca' ? 'Toca per ampliar' : 'Tap to enlarge'}</span></span></button></div>
+              <span class="capture-prompt" aria-hidden="true">
+                <span class="magnify"><SearchIcon /></span>
+                <span class="capture-hint"><span class="hint-desktop">{copy.captureHint}</span><span class="hint-mobile">{pageLanguage === 'es' ? 'Pulsa para ampliar' : pageLanguage === 'ca' ? 'Toca per ampliar' : 'Tap to enlarge'}</span></span>
+              </span>
+            </button></div>
           {:else if slide.kind === 'bridge1'}
             <h3>{copy.bridge1}<span>{copy.bridge1Accent}</span></h3><p class="bridge-body">{@html mobile ? mobileBridgeSubtitle : proofCopy.rows[0].subtitle}</p>
           {:else if slide.kind === 'bridge2'}
@@ -306,19 +309,20 @@
   }
   .key-phrase .marked { background-size: 100% 84%; transition: background-size 1100ms var(--ease-calma) 200ms; }
   .patient-initial { position: absolute; bottom: 12px; right: 18px; color: #fff; font: italic 400 19px/1.2 'Playfair Display', Georgia, serif; text-shadow: 0 1px 3px #071a2580; }
-  .capture-group { position: relative; align-self: center; width: min(260px, 100%); }
-  .capture-action { display: grid; gap: 6px; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+  .capture-group { position: relative; align-self: center; flex: 1; min-height: 0; width: min(260px, 100%); }
+  .capture-action { display: grid; grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
   .blue-response .capture-action:focus-visible { outline: none; }
   .capture-action:focus-visible .capture-window { outline: 2px solid #f8f4f0; outline-offset: 4px; }
-  .capture-hint { display: block; text-align: center; font: italic 300 11px/16px Inter, sans-serif; color: #fff; text-shadow: 0 1px 2px #071a25aa, 0 0 5px #071a2540; opacity: 0; transform: translateY(12px); transition: opacity var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
+  .capture-prompt { align-self: center; display: grid; justify-items: center; gap: 3px; opacity: 0; transform: translateY(12px); transition: opacity var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
+  .capture-hint { display: block; text-align: center; font: italic 300 11px/16px Inter, sans-serif; color: #fff; text-shadow: 0 1px 2px #071a25aa, 0 0 5px #071a2540; }
   .capture-window { position: relative; display: block; align-self: center; width: 100%; height: 105px; min-height: 0; overflow: visible; padding: 7px; border: 1px solid #ffffff75; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px #071a2524; cursor: zoom-in; text-align: left; }
   .capture-preview { display: block; width: 100%; height: 100%; border-radius: 5px; }
-  .magnify { position: relative; z-index: 1; margin-inline: auto; opacity: 0; transform: translateY(12px); transition: opacity var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); width: 30px; height: 30px; display: grid; place-items: center; background: #233f4e; color: #fff; border: 0; border-radius: 10px; box-shadow: 0 3px 12px #233f4e12; }
+  .magnify { position: relative; z-index: 1; margin-inline: auto; width: 30px; height: 30px; display: grid; place-items: center; background: #233f4e; color: #fff; border: 0; border-radius: 10px; box-shadow: 0 3px 12px #233f4e12; }
   .magnify :global(svg) { filter: drop-shadow(0 1px 2px #071a2566); }
-  .capture-action:focus-visible .magnify { opacity: 1; transform: translateY(0); }
+  .capture-action:focus-visible .capture-prompt { opacity: 1; transform: translateY(0); }
   .hint-mobile { display: none; }
   /* Response cards share the blue testimonial treatment. */
-  .blue-response { top: 50%; height: 286px; margin-top: -143px; gap: 15px; background: var(--chapter-color); color: #fff; }
+  .blue-response { top: 50%; height: 286px; margin-top: -143px; justify-content: flex-start; padding-block: 27px 0; gap: 15px; background: var(--chapter-color); color: #fff; }
   .blue-response .key-phrase { color: #fff; }
   .blue-response .quote-open { text-shadow: 0 0 3px #071a2580, 0 0 5px #071a2533; }
   .blue-response .key-phrase span { background-image: linear-gradient(#233f4e, #233f4e); }
@@ -330,8 +334,7 @@
   .support-response .key-phrase span { background-image: linear-gradient(#edf8fa, #edf8fa); }
   .blue-response button:focus-visible { outline-color: #f8f4f0; }
   @media (hover: hover) and (pointer: fine) {
-    .central.blue-response:is(:hover, :focus-within) .capture-hint { opacity: 1; transform: translateY(0); }
-    .central.blue-response:is(:hover, :focus-within) .magnify { opacity: 1; transform: translateY(0); }
+    .central.blue-response:is(:hover, :focus-within) .capture-prompt { opacity: 1; transform: translateY(0); }
     .central.blue-response:is(:hover, :focus-within) { box-shadow: 0 18px 38px #071a2540, 0 0 28px #8cd0d673; }
     .central.blue-response:is(:hover, :focus-within) .capture-window { box-shadow: 0 8px 24px #071a2530, 0 0 20px #8cd0d680; }
     .journey-stage:has(.central:hover) .journey-card:not(.central) { filter: blur(calc(var(--blur) + 2px)); }
@@ -366,7 +369,7 @@
     .journey-stage { height: 340px; }
     .journey-stage.response-active { height: 322px; }
     .journey-card { width: 300px; height: 320px; padding: 16px; gap: 10px; transform: translateX(calc(-50% + var(--distance) * 262px)) scale(var(--scale)); }
-    .blue-response { height: 286px; gap: 14px; }
+    .blue-response { height: 286px; padding-block: 20px 0; gap: 14px; }
     .key-phrase { font-size: 18px; white-space: normal; }
     .key-phrase span { background-position: left calc(50% + 1px); }
     .quote-open { text-wrap: balance; }
@@ -385,10 +388,10 @@
     .journey-navigation { margin-top: 20px; }
     .journey-navigation.response-active { margin-top: 15px; }
     .hint-desktop { display: none; } .hint-mobile { display: inline; }
-    .hint-running .magnify, .hint-running .capture-hint { animation: mobile-capture-prompt 350ms var(--ease-calma) 650ms both; }
+    .hint-running .capture-prompt { animation: mobile-capture-prompt 350ms var(--ease-calma) 650ms both; }
     .proof-ctas { width: 300px; max-width: 100%; padding: 0; margin: 2rem auto 0; flex-direction: column; }
     .proof-ctas :global(.primary-cta), :global(.secondary-cta) { width: 100%; }
   }
   @keyframes mobile-capture-prompt { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-  @media (prefers-reduced-motion: reduce) { .key-phrase span { background-size: 100% 84%; } .journey-card, .key-phrase .marked, .magnify, .capture-hint { transition: none; } .hint-running .magnify, .hint-running .capture-hint { animation: none; opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .key-phrase span { background-size: 100% 84%; } .journey-card, .key-phrase .marked, .capture-prompt { transition: none; } .hint-running .capture-prompt { animation: none; opacity: 1; transform: none; } }
 </style>

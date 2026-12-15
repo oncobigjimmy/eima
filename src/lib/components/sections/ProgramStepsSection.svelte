@@ -301,13 +301,13 @@
     .steps-index { display: grid; grid-template-columns: 10px 1fr; column-gap: 18px; margin-top: 23px; text-align: left; }
     .steps-index .eb-editorial { align-self: stretch; height: auto; margin-block: 10px; }
     .steps-index ol { margin: 0; padding: 0; list-style: none; }
-    .steps-index button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font-size: 15px; font-weight: 300; color: #8cd0d6; transform-origin: left center; transition: color var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
+    .steps-index button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font: 400 15px/1.4 Fraunces, Georgia, serif; color: #8cd0d6; transform-origin: left center; transition: color var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
     @media (prefers-reduced-motion: no-preference) {
       .steps-index button.active, .steps-index button:focus-visible { transform: scale(1.04); }
       @media (hover: hover) and (pointer: fine) { .steps-index button:hover { transform: scale(1.06); } }
     }
-    .steps-index button span { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 400; color: #233f4e; text-shadow: none; background: #8cd0d6; transition: background-color var(--dur-estado) var(--ease-calma), color var(--dur-estado) var(--ease-calma); }
-    .steps-index li:global(.is-reached) button span { background: #4083a7; color: #fff; font-weight: 600; text-shadow: 0 0 3px #071a2580; }
+    .steps-index button span { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; font-family: inherit; font-size: 13px; font-weight: 400; color: #233f4e; text-shadow: none; background: #8cd0d6; transition: background-color var(--dur-estado) var(--ease-calma), color var(--dur-estado) var(--ease-calma); }
+    .steps-index li:global(.is-reached) button span { background: #4083a7; color: #fff; text-shadow: 0 0 3px #071a2580; }
     .steps-index li:global(.is-reached) button { color: #4083a7; }
     .steps-index button.active { color: #245b7d; }
     .steps-index button.active { font-weight: 600; }

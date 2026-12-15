@@ -19,14 +19,6 @@
 </div>
 
 <style>
-  @font-face {
-    font-family: Fraunces;
-    src: url('/fonts/fraunces/fraunces-latin-300-normal.woff2') format('woff2');
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-  }
-
   .patient-privacy :global(h2) {
     color: var(--color-brand-soft);
     font-family: Fraunces, Georgia, serif;

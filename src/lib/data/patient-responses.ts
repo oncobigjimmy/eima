@@ -997,12 +997,26 @@ const featuredOverrides: Record<string, Partial<WrittenTestimonial>> = {
   }
 };
 
+// Match the 44 px band used in eima-adaptation-1 on these form captures.
+function formHighlights(
+  width: number,
+  height: number,
+  lines: { start: number; end: number; top: number }[]
+): WrittenTestimonial['markers'] {
+  return lines.map(({ start, end, top }) => ({
+    x: start / width * 100,
+    y: top / height * 100,
+    width: (end - start) / width * 100,
+    height: 44 / height * 100
+  }));
+}
+
 export const writtenTestimonials: WrittenTestimonial[] = [
   {
     id: 'gimnasio-y-excursiones',
     image: '/patient-responses/gimnasio-y-excursiones.jpg',
     chapter: 'recupera',
-    initial: null,
+    initial: 'A.',
     quote: { es: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad.', ca: 'He pogut seguir anant al gimnàs, tot i que he baixat la intensitat.', en: 'I’ve been able to keep going to the gym, although I’ve lowered the intensity.' },
     highlight: { es: 'seguir yendo al gimnasio', ca: 'seguir anant al gimnàs', en: 'keep going to the gym' },
     featured: true,
@@ -1010,12 +1024,11 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     height: 851,
     alt: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad. Todavía no he podido ir de excursión, por falta de tiempo, así que no sé lo que puedo aguantar.',
     caption: { es: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad.', ca: 'He pogut seguir anant al gimnàs, tot i que he baixat la intensitat.', en: 'I’ve been able to keep going to the gym, although I’ve lowered the intensity.' },
-    markers: [
-      { x: 4.5, y: 32, width: 91, height: 4 },
-      { x: 4.5, y: 39, width: 38, height: 4 },
-      { x: 4.5, y: 85.1, width: 89.2, height: 4 },
-      { x: 4.5, y: 91.9, width: 20.1, height: 4 }
-    ]
+    markers: formHighlights(992, 851, [
+      { start: 45, end: 734, top: 262 },
+      { start: 44, end: 924, top: 712 },
+      { start: 44, end: 243, top: 770 }
+    ])
   } satisfies WrittenTestimonial,
   {
     id: 'dias-dificiles-entre-sesiones',
@@ -1029,13 +1042,12 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     height: 792,
     alt: 'Me he desanimado un poco al ver que no me da tiempo a recuperarme y me ponen otra sesión de quimio. Lo que más me limitan son los dolores musculares.',
     caption: { es: 'No me da tiempo a recuperarme y me ponen otra sesión de quimio.', ca: 'No tenc temps de recuperar-me i em posen una altra sessió de quimio.', en: 'I don’t have time to recover before my next chemo session.' },
-    markers: [
-      { x: 3.5, y: 26, width: 91, height: 4.7 },
-      { x: 3.5, y: 33.3, width: 88, height: 4.8 },
-      { x: 3.5, y: 40.5, width: 17.5, height: 4.8 },
-      { x: 3.5, y: 83.3, width: 79.5, height: 4.8 },
-      { x: 3.5, y: 90.5, width: 22.5, height: 4.8 }
-    ]
+    markers: formHighlights(987, 792, [
+      { start: 35, end: 947, top: 195 },
+      { start: 34, end: 454, top: 253 },
+      { start: 622, end: 760, top: 646 },
+      { start: 36, end: 251, top: 704 }
+    ])
   } satisfies WrittenTestimonial,
   {
     id: 'pilates-y-descanso',
@@ -1049,11 +1061,11 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     height: 958,
     alt: 'He podido seguir con mis clases de pilates. Hecho de menos aguantar un poco más y tener más fondo físico. He aprendido que tengo que descansar un poco más y no ser tan exigente en esta parte de las sesiones.',
     caption: { es: 'He podido seguir con mis clases de pilates.', ca: 'He pogut seguir amb les meves classes de pilates.', en: 'I’ve been able to keep going to my Pilates classes.' },
-    markers: [
-      { x: 4, y: 27.5, width: 86, height: 3.8 },
-      { x: 4, y: 81, width: 92, height: 3.8 },
-      { x: 4, y: 87, width: 47, height: 3.8 }
-    ]
+    markers: formHighlights(1003, 958, [
+      { start: 43, end: 864, top: 252 },
+      { start: 43, end: 959, top: 761 },
+      { start: 42, end: 527, top: 818 }
+    ])
   } satisfies WrittenTestimonial,
   {
     id: 'apoyo-retomar-ejercicio',
@@ -1067,9 +1079,9 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     height: 411,
     alt: 'El apoyo moral y los vídeos motivadores, porque la monotonía es muy mala compañera.',
     caption: { es: 'El apoyo moral y los vídeos motivadores, porque la monotonía es muy mala compañera.', ca: 'El suport moral i els vídeos motivadors, perquè la monotonia és molt mala companyia.', en: 'Moral support and motivational videos, because monotony is very bad company.' },
-    markers: [
-      { x: 3.5, y: 64, width: 86, height: 8.5 }
-    ]
+    markers: formHighlights(987, 411, [
+      { start: 36, end: 807, top: 256 }
+    ])
   } satisfies WrittenTestimonial,
   {
     id: 'progreso-caminar-menos-esfuerzo',
@@ -1150,11 +1162,11 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     quote: pendingText(),
     highlight: pendingText(),
     featured: false,
-    markers: [
-      { x: 69.4, y: 66.5, width: 17.1, height: 6 },
-      { x: 2.8, y: 76.7, width: 83.4, height: 6 },
-      { x: 2.8, y: 87, width: 24.8, height: 6 }
-    ],
+    markers: formHighlights(974, 563, [
+      { start: 680, end: 837, top: 369 },
+      { start: 28, end: 837, top: 427 },
+      { start: 29, end: 266, top: 485 }
+    ]),
     width: 974,
     height: 563,
     alt: 'Respuesta real sobre la dureza del último ciclo de tratamiento y una semana de recuperación.',
@@ -1261,10 +1273,10 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     height: 397,
     alt: 'No esperaba los vídeos resumen personalizados y me ha sorprendido para bien.',
     caption: { es: 'No esperaba los vídeos resumen personalizados y me ha sorprendido para bien.', ca: 'No esperava els vídeos resum personalitzats i m’han sorprès per bé.', en: 'I wasn’t expecting personalised video summaries, and they were a pleasant surprise.' },
-    markers: [
-      { x: 39.3, y: 65.5, width: 26.5, height: 8.3 },
-      { x: 3.4, y: 80.4, width: 33.4, height: 8.3 }
-    ]
+    markers: formHighlights(995, 397, [
+      { start: 359, end: 657, top: 252 },
+      { start: 37, end: 323, top: 310 }
+    ])
   } satisfies WrittenTestimonial,
   // TODO: revisar estas capturas del archivo antes de elegir frase, inicial y marcadores.
   ...[
@@ -1297,7 +1309,20 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     ...item, chapter: item.chapter as TestimonialChapter, initial: confirmedPatientInitials[item.id] ?? null, quote: pendingText(), highlight: pendingText(),
     featured: featuredIds.includes(item.id), markers: [], width: 0, height: 0, alt: '', caption: { es: '', ca: '', en: '' }
   }))
-].map(item => ({ ...item, ...featuredOverrides[item.id], featured: featuredIds.includes(item.id) }));
+].map(item => ({ ...item, ...featuredOverrides[item.id], featured: featuredIds.includes(item.id) }))
+  .map(item => {
+    if (!item.markers.length) return item;
+    // The plan-adaptation capture uses a 44 px band on a 983 px image.
+    const height = 44 / 983 * item.width / item.height * 100;
+    return {
+      ...item,
+      markers: item.markers.map(marker => ({
+        ...marker,
+        y: Math.min(100 - height, Math.max(0, marker.y + (marker.height - height) / 2)),
+        height
+      }))
+    };
+  });
 // The home follows the user-approved order independently of gallery order.
 export function getFeaturedTestimonials(chapter: TestimonialChapter) {
   return featuredIds.map(id => writtenTestimonials.find(item => item.id === id)!).filter(item => item.chapter === chapter && item.featured);
