@@ -21,7 +21,7 @@
 <style>
   .patient-privacy :global(h2) {
     color: var(--color-brand-soft);
-    font-family: Fraunces, Georgia, serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-weight: 300 !important;
     font-size: clamp(1.5rem, 3vw, 1.875rem);
     line-height: 1.25;

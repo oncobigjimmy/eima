@@ -301,7 +301,7 @@
     .steps-index { display: grid; grid-template-columns: 10px 1fr; column-gap: 18px; margin-top: 23px; text-align: left; }
     .steps-index .eb-editorial { align-self: stretch; height: auto; margin-block: 10px; }
     .steps-index ol { margin: 0; padding: 0; list-style: none; }
-    .steps-index button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font: 400 15px/1.4 Fraunces, Georgia, serif; color: #8cd0d6; transform-origin: left center; transition: color var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
+    .steps-index button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font: 400 15px/1.4 'Newsreader', Georgia, serif; color: #8cd0d6; transform-origin: left center; transition: color var(--dur-estado) var(--ease-calma), transform var(--dur-estado) var(--ease-calma); }
     @media (prefers-reduced-motion: no-preference) {
       .steps-index button.active, .steps-index button:focus-visible { transform: scale(1.04); }
       @media (hover: hover) and (pointer: fine) { .steps-index button:hover { transform: scale(1.06); } }

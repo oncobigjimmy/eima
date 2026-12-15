@@ -137,7 +137,7 @@
   .exploration-controls::before { content: ''; background: #233f4e; }
   :global(.water-rendered) .exploration-controls::before { content: none; }
   .exploration-progress { flex: none; width: min(52rem, 56%, calc(100% - 408px)); margin-inline: auto; min-width: 0; }
-  .exploration-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #ffffff; font: 400 14px/1.4 Fraunces, Georgia, serif; }
+  .exploration-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #ffffff; font: 400 14px/1.4 'Newsreader', Georgia, serif; }
   .exploration-label > span { font: inherit; }
   .exploration-percent { font-variant-numeric: tabular-nums; }
   .eb-luminous .eb-track { overflow: hidden; }
