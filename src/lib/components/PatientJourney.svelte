@@ -120,6 +120,7 @@
 
   // Keep the full text width and include the relevant question where it fits.
   const responsePreviewBands: Record<string, [number, number]> = {
+    'gimnasio-y-excursiones': [.283, .431],
     'progress-12': [.02, .45],
     'difficult-day-1': [.58, .98],
     'difficult-day-weak-fog': [.04, .96],
@@ -188,7 +189,7 @@
     const original = item.quote[pageLanguage] || item.caption[pageLanguage];
     if (!isMobile) return (pageLanguage === 'es' && spanishQuoteLines[item.id]) || original;
     if (pageLanguage === 'es' && mobileSpanishQuotes[item.id]) return mobileSpanishQuotes[item.id];
-    if (original.length <= 48) return original;
+    if (original.length <= 48 || item.id === 'gimnasio-y-excursiones') return original;
     const highlight = item.highlight[pageLanguage];
     const start = highlight && original.indexOf(highlight) >= 0 ? original.indexOf(highlight) : 0;
     const segment = original.slice(start, start + 46);

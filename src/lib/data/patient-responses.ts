@@ -677,7 +677,7 @@ export type WrittenTestimonial = {
   lightMarkers?: boolean;
   highlightOnOpenOnly?: boolean;
 };
-// Five home testimonials per chapter, in the final order approved by the user.
+// Home testimonials use the order in featuredIds.
 // Confirmed initials are recorded below.
 // Gallery responses without a home excerpt keep their screenshot caption.
 // TODO [CA-revisar]: revisar las traducciones de las citas.
@@ -735,7 +735,7 @@ const examples: Record<string, { quote: LocalizedText; highlight: LocalizedText 
     highlight: { es: 'Me he sentido acompañada', ca: 'M’he sentit acompanyada', en: 'I have felt supported' }
   }
 };
-const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","acompanamiento-animos","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","eima-adaptation-7","eima-adaptation-11"];
+const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","gimnasio-y-excursiones","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","acompanamiento-animos","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","eima-adaptation-7","eima-adaptation-11"];
 const chapterByCategory: Record<PatientCategory, TestimonialChapter> = { progress: 'recupera', 'difficult-day': 'dificiles', 'eima-adaptation': 'acompanamos' };
 const pendingText = (): LocalizedText => ({ es: null, ca: null, en: null });
 // Initials confirmed by the user against the review catalogue. R16 was confirmed as P. in the final selection.
@@ -999,6 +999,79 @@ const featuredOverrides: Record<string, Partial<WrittenTestimonial>> = {
 
 export const writtenTestimonials: WrittenTestimonial[] = [
   {
+    id: 'gimnasio-y-excursiones',
+    image: '/patient-responses/gimnasio-y-excursiones.jpg',
+    chapter: 'recupera',
+    initial: null,
+    quote: { es: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad.', ca: 'He pogut seguir anant al gimnàs, tot i que he baixat la intensitat.', en: 'I’ve been able to keep going to the gym, although I’ve lowered the intensity.' },
+    highlight: { es: 'seguir yendo al gimnasio', ca: 'seguir anant al gimnàs', en: 'keep going to the gym' },
+    featured: true,
+    width: 992,
+    height: 851,
+    alt: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad. Todavía no he podido ir de excursión, por falta de tiempo, así que no sé lo que puedo aguantar.',
+    caption: { es: 'He podido seguir yendo al gimnasio, aunque he bajado la intensidad.', ca: 'He pogut seguir anant al gimnàs, tot i que he baixat la intensitat.', en: 'I’ve been able to keep going to the gym, although I’ve lowered the intensity.' },
+    markers: [
+      { x: 4.5, y: 32, width: 91, height: 4 },
+      { x: 4.5, y: 39, width: 38, height: 4 },
+      { x: 4.5, y: 85.1, width: 89.2, height: 4 },
+      { x: 4.5, y: 91.9, width: 20.1, height: 4 }
+    ]
+  } satisfies WrittenTestimonial,
+  {
+    id: 'dias-dificiles-entre-sesiones',
+    image: '/patient-responses/dias-dificiles-entre-sesiones.jpg',
+    chapter: 'dificiles',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    width: 987,
+    height: 792,
+    alt: 'Me he desanimado un poco al ver que no me da tiempo a recuperarme y me ponen otra sesión de quimio. Lo que más me limitan son los dolores musculares.',
+    caption: { es: 'No me da tiempo a recuperarme y me ponen otra sesión de quimio.', ca: 'No tenc temps de recuperar-me i em posen una altra sessió de quimio.', en: 'I don’t have time to recover before my next chemo session.' },
+    markers: [
+      { x: 3.5, y: 26, width: 91, height: 4.7 },
+      { x: 3.5, y: 33.3, width: 88, height: 4.8 },
+      { x: 3.5, y: 40.5, width: 17.5, height: 4.8 },
+      { x: 3.5, y: 83.3, width: 79.5, height: 4.8 },
+      { x: 3.5, y: 90.5, width: 22.5, height: 4.8 }
+    ]
+  } satisfies WrittenTestimonial,
+  {
+    id: 'pilates-y-descanso',
+    image: '/patient-responses/pilates-y-descanso.jpg',
+    chapter: 'recupera',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    width: 1003,
+    height: 958,
+    alt: 'He podido seguir con mis clases de pilates. Hecho de menos aguantar un poco más y tener más fondo físico. He aprendido que tengo que descansar un poco más y no ser tan exigente en esta parte de las sesiones.',
+    caption: { es: 'He podido seguir con mis clases de pilates.', ca: 'He pogut seguir amb les meves classes de pilates.', en: 'I’ve been able to keep going to my Pilates classes.' },
+    markers: [
+      { x: 4, y: 27.5, width: 86, height: 3.8 },
+      { x: 4, y: 81, width: 92, height: 3.8 },
+      { x: 4, y: 87, width: 47, height: 3.8 }
+    ]
+  } satisfies WrittenTestimonial,
+  {
+    id: 'apoyo-retomar-ejercicio',
+    image: '/patient-responses/apoyo-retomar-ejercicio.jpg',
+    chapter: 'acompanamos',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    width: 987,
+    height: 411,
+    alt: 'El apoyo moral y los vídeos motivadores, porque la monotonía es muy mala compañera.',
+    caption: { es: 'El apoyo moral y los vídeos motivadores, porque la monotonía es muy mala compañera.', ca: 'El suport moral i els vídeos motivadors, perquè la monotonia és molt mala companyia.', en: 'Moral support and motivational videos, because monotony is very bad company.' },
+    markers: [
+      { x: 3.5, y: 64, width: 86, height: 8.5 }
+    ]
+  } satisfies WrittenTestimonial,
+  {
     id: 'progreso-caminar-menos-esfuerzo',
     image: '/patient-responses/progreso-caminar-menos-esfuerzo.jpg',
     chapter: 'recupera',
@@ -1176,6 +1249,23 @@ export const writtenTestimonials: WrittenTestimonial[] = [
     width: item.width, height: item.height, alt: item.alt,
     caption: { es: item.highlight, ca: patientCaptionTranslations[item.id]?.ca ?? item.highlight, en: patientCaptionTranslations[item.id]?.en ?? item.highlight }
   })),
+  {
+    id: 'videos-resumen-personalizados',
+    image: '/patient-responses/videos-resumen-personalizados.jpg',
+    chapter: 'acompanamos',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    width: 995,
+    height: 397,
+    alt: 'No esperaba los vídeos resumen personalizados y me ha sorprendido para bien.',
+    caption: { es: 'No esperaba los vídeos resumen personalizados y me ha sorprendido para bien.', ca: 'No esperava els vídeos resum personalitzats i m’han sorprès per bé.', en: 'I wasn’t expecting personalised video summaries, and they were a pleasant surprise.' },
+    markers: [
+      { x: 39.3, y: 65.5, width: 26.5, height: 8.3 },
+      { x: 3.4, y: 80.4, width: 33.4, height: 8.3 }
+    ]
+  } satisfies WrittenTestimonial,
   // TODO: revisar estas capturas del archivo antes de elegir frase, inicial y marcadores.
   ...[
   {
