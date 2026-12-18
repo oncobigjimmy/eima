@@ -11,19 +11,31 @@
   export let duplicate = false;
   export let open: (item: WrittenTestimonial) => void;
   let card: HTMLButtonElement;
-  let active = false, reduced = false;
+  let scrollActive = false, reduced = false;
+  let desktopHover = false, hovered = false, keyboardFocused = false;
+  $: active = desktopHover ? hovered || keyboardFocused : scrollActive;
+  $: lines = !desktopHover && item.highlightOnOpenOnly ? [] : item.markers;
   let highlightsDone = false;
   onMount(() => {
-    const observer = new MutationObserver(() => { active = card.classList.contains('scroll-active'); });
+    const media = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const syncMedia = () => { desktopHover = media.matches; hovered = desktopHover && card.matches(':hover'); };
+    syncMedia();
+    media.addEventListener('change', syncMedia);
+    const observer = new MutationObserver(() => { scrollActive = card.classList.contains('scroll-active'); });
     observer.observe(card, { attributes: true, attributeFilter: ['class'] });
-    active = card.classList.contains('scroll-active');
+    scrollActive = card.classList.contains('scroll-active');
     const stop = watchReducedMotion(value => { reduced = value; });
-    return () => { observer.disconnect(); stop(); };
+    return () => { observer.disconnect(); media.removeEventListener('change', syncMedia); stop(); };
   });
 </script>
 
-<button bind:this={card} use:scrollContrast={'.written-stories'} class="written-card" class:highlights-done={highlightsDone} type="button" tabindex={duplicate ? -1 : 0} aria-label={`${label}${item.alt ? ': ' + item.alt : ''}`} aria-haspopup="dialog" on:click={() => open(item)}>
-  <span class="image-frame" data-testimonial-id={item.id}><img class:form-edges-cropped={item.cropFormEdges} src={item.image} alt={item.alt} style:filter={item.cleanBackground ? 'contrast(1.15)' : undefined} width={item.width || undefined} height={item.height || undefined} loading="lazy" draggable="false" /><ResponseHighlights lines={item.highlightOnOpenOnly ? [] : item.markers} light={item.lightMarkers} {active} {reduced} bind:finished={highlightsDone} /></span>
+<button bind:this={card} use:scrollContrast={'.written-stories'} class="written-card" class:highlights-done={highlightsDone} type="button" tabindex={duplicate ? -1 : 0} aria-label={`${label}${item.alt ? ': ' + item.alt : ''}`} aria-haspopup="dialog"
+  on:pointerenter={(event) => { hovered = event.pointerType === 'mouse'; }}
+  on:pointerleave={() => { hovered = false; }}
+  on:focus={() => { keyboardFocused = card.matches(':focus-visible'); }}
+  on:blur={() => { keyboardFocused = false; }}
+  on:click={() => open(item)}>
+  <span class="image-frame" data-testimonial-id={item.id}><img class:form-edges-cropped={item.cropFormEdges} src={item.image} alt={item.alt} style:filter={item.cleanBackground ? 'contrast(1.15)' : undefined} width={item.width || undefined} height={item.height || undefined} loading="lazy" draggable="false" /><ResponseHighlights {lines} light={item.lightMarkers} {active} {reduced} bind:finished={highlightsDone} /></span>
   <span class="magnify" aria-hidden="true"><SearchIcon /></span>
 </button>
 

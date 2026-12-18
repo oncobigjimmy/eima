@@ -735,7 +735,7 @@ const examples: Record<string, { quote: LocalizedText; highlight: LocalizedText 
     highlight: { es: 'Me he sentido acompañada', ca: 'M’he sentit acompanyada', en: 'I have felt supported' }
   }
 };
-const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","gimnasio-y-excursiones","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","acompanamiento-animos","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","eima-adaptation-7","eima-adaptation-11"];
+const featuredIds = ["progreso-fuerza-confianza","progreso-fuerza-durante-tratamiento","progress-2","progress-11","progress-12","gimnasio-y-excursiones","progress-3","progress-return-pilates","progress-9","difficult-day-1","difficult-day-4","difficult-day-weak-fog","difficult-day-5","difficult-day-2","acompanamiento-whatsapp","acompanamiento-animos","eima-adaptation-1","eima-adaptation-9","eima-adaptation-2","progreso-reconocer-avances","eima-adaptation-11"];
 const chapterByCategory: Record<PatientCategory, TestimonialChapter> = { progress: 'recupera', 'difficult-day': 'dificiles', 'eima-adaptation': 'acompanamos' };
 const pendingText = (): LocalizedText => ({ es: null, ca: null, en: null });
 // Initials confirmed by the user against the review catalogue. R16 was confirmed as P. in the final selection.
@@ -1012,6 +1012,62 @@ function formHighlights(
 }
 
 export const writtenTestimonials: WrittenTestimonial[] = [
+  {
+    id: 'progreso-reconocer-avances',
+    image: '/patient-responses/progreso-reconocer-avances.png',
+    chapter: 'acompanamos',
+    initial: null,
+    quote: {
+      es: 'Las cifras, explicadas así, me hicieron sentir orgullosa.',
+      ca: 'Ses dades així expressades m’han fet sentir orgullosa.',
+      en: 'Seeing the numbers presented like that made me feel proud.'
+    },
+    highlight: { es: 'me hicieron sentir orgullosa', ca: 'm’han fet sentir orgullosa', en: 'made me feel proud' },
+    featured: true,
+    width: 1170,
+    height: 1062,
+    lightMarkers: true,
+    alt: 'Mensaje en mallorquín: vio varias veces el vídeo y ver sus datos de progreso le hizo sentir orgullosa y el ejercicio le ayudó a transitar el tratamiento.',
+    caption: {
+      es: 'Las cifras, explicadas así, me hicieron sentir orgullosa.',
+      ca: 'Ses dades així expressades m’han fet sentir orgullosa.',
+      en: 'Seeing the numbers presented like that made me feel proud.'
+    },
+    markers: formHighlights(1170, 1062, [
+      { start: 214, end: 701, top: 45 },
+      { start: 86, end: 533, top: 111 },
+      { start: 368, end: 688, top: 309 },
+      { start: 85, end: 730, top: 375 },
+      { start: 85, end: 305, top: 441 },
+      { start: 307, end: 784, top: 507 },
+      { start: 85, end: 734, top: 572 },
+      { start: 84, end: 347, top: 638 }
+    ])
+  } satisfies WrittenTestimonial,
+  {
+    id: 'progreso-volver-a-ser-yo',
+    image: '/patient-responses/progreso-volver-a-ser-yo.png',
+    chapter: 'recupera',
+    initial: null,
+    quote: pendingText(),
+    highlight: pendingText(),
+    featured: false,
+    width: 1170,
+    height: 740,
+    lightMarkers: true,
+    alt: 'Mensaje en mallorquín: le gustó el vídeo y ha vuelto a sentirse un poco más ella misma y puede mirar la cima de más cerca y sin miedo.',
+    caption: {
+      es: 'He vuelto a ser un poco más yo.',
+      ca: 'He tornat a ser un poc més jo.',
+      en: 'I feel a little more like myself again.'
+    },
+    markers: formHighlights(1170, 740, [
+      { start: 86, end: 791, top: 48 },
+      { start: 551, end: 837, top: 308 },
+      { start: 85, end: 486, top: 374 },
+      { start: 281, end: 848, top: 507 }
+    ])
+  } satisfies WrittenTestimonial,
   {
     id: 'gimnasio-y-excursiones',
     image: '/patient-responses/gimnasio-y-excursiones.jpg',

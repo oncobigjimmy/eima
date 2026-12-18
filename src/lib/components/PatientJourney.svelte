@@ -115,7 +115,7 @@
   const keepDesktopFraming = new Set([
     'progreso-fuerza-confianza', 'progress-2', 'progress-11', 'progress-3',
     'progress-return-pilates', 'progress-9', 'difficult-day-4', 'difficult-day-5',
-    'acompanamiento-whatsapp', 'acompanamiento-animos', 'eima-adaptation-7'
+    'acompanamiento-whatsapp', 'acompanamiento-animos'
   ]);
 
   // Keep the full text width and include the relevant question where it fits.
@@ -138,6 +138,7 @@
   }
 
   function previewBox(item: WrittenTestimonial) {
+    if (item.id === 'progreso-reconocer-avances') return '58 287 846 344';
     const top = Math.round(item.height * (previewTop[item.id] ?? 0));
     const bottom = item.id === 'progress-12' ? Math.round(item.height * .49) : item.id === 'progreso-fuerza-confianza' ? Math.round(item.height * .44) : item.height;
     if (!keepDesktopFraming.has(item.id) && item.markers.length) {
@@ -157,7 +158,7 @@
     'eima-adaptation-1': 'Me encanta que sea un plan adaptable\nal día a día y así no me frustro.',
     'eima-adaptation-9': 'Me he sentido acompañada con\nlas llamadas telefónicas.',
     'eima-adaptation-2': 'Me gusta saber lo que tengo que hacer\nal día siguiente.',
-    'eima-adaptation-7': 'El vídeo me ayudó a entender por dónde\nestoy y lo que me queda.'
+    'progreso-reconocer-avances': 'Las cifras, explicadas así,\nme hicieron sentir orgullosa.'
   };
   const mobileSpanishQuotes: Record<string, string> = {
     'progreso-fuerza-confianza': '…he recuperado seguridad y confianza.',
@@ -171,7 +172,6 @@
     'eima-adaptation-1': '…un plan adaptable al día a día…',
     'eima-adaptation-9': 'Me he sentido acompañada…',
     'eima-adaptation-2': 'Me gusta saber lo que tengo que hacer…',
-    'eima-adaptation-7': '…entender por dónde estoy y lo que me queda.',
     'eima-adaptation-11': '…agradezco de corazón la dedicación…'
   };
   const mobileBridgeLines = {
@@ -189,7 +189,7 @@
     const original = item.quote[pageLanguage] || item.caption[pageLanguage];
     if (!isMobile) return (pageLanguage === 'es' && spanishQuoteLines[item.id]) || original;
     if (pageLanguage === 'es' && mobileSpanishQuotes[item.id]) return mobileSpanishQuotes[item.id];
-    if (original.length <= 48 || item.id === 'gimnasio-y-excursiones') return original;
+    if (original.length <= 48 || item.id === 'gimnasio-y-excursiones' || item.id === 'progreso-reconocer-avances') return original;
     const highlight = item.highlight[pageLanguage];
     const start = highlight && original.indexOf(highlight) >= 0 ? original.indexOf(highlight) : 0;
     const segment = original.slice(start, start + 46);
