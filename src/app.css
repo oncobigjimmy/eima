@@ -18,6 +18,7 @@ body {
 }
 
 :root {
+  --color-jet-black: #14232c;
   --photo-tint: .3;
   --ease-calma: cubic-bezier(.22,1,.36,1);
   --dur-micro: 140ms;
