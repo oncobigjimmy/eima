@@ -7,7 +7,7 @@
   import { createPageStore } from '$lib/page-store';
   import { getCopy, getWhatsAppHref } from '$lib/i18n/copy';
   import { language } from '$lib/i18n/language';
-  import { getLanguageFromPath } from '$lib/i18n/routes';
+  import { getLanguageFromPath, getRoutePath } from '$lib/i18n/routes';
   import { getHeaderLinks } from '$lib/i18n/headerLinks';
 
   const page = createPageStore();
@@ -111,7 +111,7 @@
       <ul class="footer-page-links text-sm font-light opacity-90">
         {#each pageLinks as link (link.href)}
           <li>
-            <a href={link.href} class="transition-opacity hover:opacity-70">{link.label}</a>
+            <a href={link.href} rel={link.href === getRoutePath('about', currentLanguage) ? 'about' : undefined} class="transition-opacity hover:opacity-70">{link.label}</a>
           </li>
         {/each}
       </ul>
@@ -122,7 +122,7 @@
       <ul class="space-y-2 text-sm font-light opacity-90">
         {#each legalLinks as link (link.href)}
           <li>
-            <a href={link.href} class="transition-opacity hover:opacity-70">{link.label}</a>
+            <a href={link.href} rel={link.href === '/terminos' ? 'terms-of-service' : undefined} class="transition-opacity hover:opacity-70">{link.label}</a>
           </li>
         {/each}
       </ul>

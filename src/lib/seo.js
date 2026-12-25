@@ -80,6 +80,11 @@ export function getSiteSchema(pathname, language) {
       image: site.url + site.socialImage,
       telephone: site.phone,
       email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Illes Balears',
+        addressCountry: 'ES'
+      },
       sameAs: Object.values(site.socials),
       founder: founders.map((person) => ({ '@id': person['@id'] })),
       areaServed: { '@type': 'Place', name: 'Mallorca' }

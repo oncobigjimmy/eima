@@ -44,7 +44,19 @@ const config = {
   ],
   adapter: canonicalAdapter,
   alias: { "$lib": "src/lib" },
-  prerender: { entries: ['*', '/ca/blog.xml', '/en/blog.xml'] }
+  prerender: {
+    // The localized homepages now negotiate their format at request time.
+    // Seed these localized routes so the crawler can still prerender them and their articles.
+    entries: [
+      '*',
+      '/ca/blog',
+      '/en/blog',
+      '/ca/privacitat-pacients',
+      '/en/patient-privacy',
+      '/ca/blog.xml',
+      '/en/blog.xml'
+    ]
+  }
 };
 
 export default defineConfig({
