@@ -1,10 +1,12 @@
 <script>
   import { site } from '$lib/site';
   import { onMount } from 'svelte';
+  import { registerWebMcp } from '$lib/webmcp';
   import { restoreSituation } from '$lib/data/situation';
   import { desktopWheel } from '$lib/actions/desktopWheel';
   onMount(desktopWheel);
   onMount(restoreSituation);
+  onMount(registerWebMcp);
   import { afterNavigate } from '$app/navigation';
   import { createPageStore } from '$lib/page-store';
   import interLightFont from '@fontsource/inter/files/inter-latin-300-normal.woff2?url';

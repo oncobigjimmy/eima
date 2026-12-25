@@ -5,6 +5,7 @@ import { getAbsoluteUrl, getAlternateLinks, localizedRoutes } from '$lib/i18n/ro
 export const prerender = true;
 
 const SITE = site.url;
+const pageLastmod = import.meta.env.SITEMAP_LASTMOD;
 
 /** @type {{key: import('$lib/i18n/routes').LocalizedRouteKey, changefreq: string, priority: string}[]} */
 const staticRoutes = [
@@ -17,14 +18,16 @@ const staticRoutes = [
 ];
 
 /** @param {string | null | undefined} d */
-function toISODate(d) {
-  if (!d) return new Date().toISOString().slice(0, 10);
-  return new Date(d).toISOString().slice(0, 10);
+function lastmod(d) {
+  const timestamp = d ? Date.parse(d) : NaN;
+  return Number.isFinite(timestamp)
+    ? `    <lastmod>${new Date(timestamp).toISOString().slice(0, 10)}</lastmod>\n`
+    : '';
 }
 
 export function GET() {
   const latestPost = posts.map(post => post.updated ?? post.date).filter(Boolean).sort().at(-1);
-  const blogIndexLastmod = latestPost ? toISODate(latestPost) : '2026-04-17';
+  const blogIndexLastmod = [latestPost, pageLastmod.blog].filter(Boolean).sort().at(-1);
 
   const localizedUrls = staticRoutes.flatMap((route) =>
     Object.values(localizedRoutes[route.key]).map((path) => {
@@ -38,7 +41,7 @@ export function GET() {
       return `  <url>
     <loc>${getAbsoluteUrl(path)}</loc>
 ${alternates}
-    <changefreq>${route.changefreq}</changefreq>
+${lastmod(pageLastmod[route.key])}    <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`;
     })
@@ -49,16 +52,14 @@ ${alternates}
     ...Object.values(localizedRoutes.blog).map((path) => `  <url>
     <loc>${SITE}${path}</loc>
 ${getAlternateLinks('blog').map((alternate) => `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${alternate.href}" />`).join('\n')}
-    <lastmod>${blogIndexLastmod}</lastmod>
-    <changefreq>weekly</changefreq>
+${lastmod(blogIndexLastmod)}    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`),
     ...allPosts.map(
       (p) => `  <url>
     <loc>${SITE}${p.path}</loc>
 ${getPostAlternates(p.slug).map((alternate) => `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${alternate.href}" />`).join('\n')}
-    <lastmod>${toISODate(p.updated ?? p.date)}</lastmod>
-    <changefreq>monthly</changefreq>
+${lastmod(p.updated ?? p.date)}    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`
     )

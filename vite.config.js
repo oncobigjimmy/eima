@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-node';
 import { mdsvex } from 'mdsvex';
 import { appendFileSync, copyFileSync, renameSync, writeFileSync } from 'node:fs';
+import { getSitemapLastmod } from './server/sitemap-lastmod.mjs';
 
 const nodeAdapter = adapter();
 const canonicalAdapter = {
@@ -62,6 +63,7 @@ const config = {
 export default defineConfig({
   plugins: [tailwindcss(), sveltekit(config)],
   define: {
+    'import.meta.env.SITEMAP_LASTMOD': JSON.stringify(getSitemapLastmod()),
     'import.meta.env.VERCEL_ANALYTICS_ID': JSON.stringify(process.env.VERCEL_ANALYTICS_ID)
   }
 });
