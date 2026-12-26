@@ -22,11 +22,25 @@ export function ctaSurface(node, surface) {
     node.toggleAttribute('data-cta-dark', dark);
   }
   sync();
+  const waterLayout = node.closest('.site-water-layout');
+  const touch = window.matchMedia('(hover: none), (pointer: coarse)');
+  const waterObserver = new MutationObserver(() => {
+    if (surface === 'auto' && touch.matches) sync();
+  });
+  if (waterLayout) {
+    waterObserver.observe(waterLayout, { attributes: true, attributeFilter: ['data-water-phase'] });
+  }
+  touch.addEventListener('change', sync);
   node.addEventListener('pointerenter', sync);
   node.addEventListener('focus', sync);
   return {
     /** @param {'auto'|'light'|'dark'|'hero'} value */
     update(value) { surface = value; sync(); },
-    destroy() { node.removeEventListener('pointerenter', sync); node.removeEventListener('focus', sync); }
+    destroy() {
+      waterObserver.disconnect();
+      touch.removeEventListener('change', sync);
+      node.removeEventListener('pointerenter', sync);
+      node.removeEventListener('focus', sync);
+    }
   };
 }

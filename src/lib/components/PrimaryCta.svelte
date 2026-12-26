@@ -39,6 +39,8 @@
     --cta-start: #233f4e;
     --cta-end: #4083a7;
     --cta-glow: #0b1d2829;
+    --cta-gradient: linear-gradient(100deg, var(--cta-start), var(--cta-end));
+    --cta-shadow: 0 0 10px var(--cta-glow), 0 4px 12px #0b1d2829;
   }
   .primary-cta:global([data-cta-dark]) {
     --cta-start: var(--color-jet-black);
@@ -52,7 +54,7 @@
       inset: -1px;
       z-index: -1;
       border-radius: inherit;
-      background: linear-gradient(100deg, var(--cta-start), var(--cta-end));
+      background: var(--cta-gradient);
       opacity: 0;
       transition: opacity var(--dur-estado) var(--ease-calma);
     }
@@ -61,7 +63,7 @@
       background-color: var(--cta-start);
       border-color: transparent;
       color: #fff;
-      box-shadow: 0 0 10px var(--cta-glow), 0 4px 12px #0b1d2829;
+      box-shadow: var(--cta-shadow);
     }
     .primary-cta:hover::before { opacity: 1; }
   }
@@ -71,9 +73,17 @@
 .primary-cta:focus-visible :global(.cta-arrow-swap svg) { filter: drop-shadow(0 0 3px #071a2566) drop-shadow(0 0 7px #071a2533); }
 @media (hover: hover) and (pointer: fine) { .primary-cta:hover :global(.cta-arrow-swap svg) { filter: drop-shadow(0 0 3px #071a2566) drop-shadow(0 0 7px #071a2533); } }
 .primary-cta:focus-visible { transform: translateY(-3px) scale(1.03); background: var(--cta-hover, #4083a7); color: white; font-weight: 700; box-shadow: 0 10px 24px #4083a747; }
-@media (hover: none), (pointer: coarse) { .primary-cta:active { background: var(--cta-hover, #4083a7); color: white; } }
   .primary-cta:global([data-cta-dark]):is(:focus-visible, :active) { outline: 2px solid #8cd0d6; outline-offset: -2px; }
 .primary-cta:where(.primary-cta--shadowless), .primary-cta.primary-cta--shadowless:focus-visible { box-shadow: none; text-shadow: none; }
+  @media (hover: none), (pointer: coarse) {
+    .primary-cta:not(:focus-visible) {
+      background: var(--cta-gradient) var(--cta-start);
+      background-origin: border-box;
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--cta-shadow);
+    }
+  }
   @media (prefers-reduced-motion: reduce) { .primary-cta, .primary-cta::before, .primary-cta__label { transition: none; }
 .primary-cta:focus-visible { transform: none; }
 @media (hover: hover) and (pointer: fine) { .primary-cta:hover { transform: none; } } }
